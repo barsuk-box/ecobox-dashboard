@@ -90,13 +90,13 @@ test("weekly null differs from recorded zero and percentages have a valid base",
 
 test("source control totals and date coverage", () => {
   const stats = leadStats(leadRows(data));
-  assert.equal(stats.count, 1934);
-  close(stats.amount, 1699776089.84);
+  assert.equal(stats.count, 2048);
+  close(stats.amount, 1726201516.02);
   const money = monthStats(data);
-  close(money.payments, 162516481.51);
-  close(money.shipments, 180848292.17);
-  assert.equal(data.leads.at(-1).date, "2026-11-19");
-  assert.equal(data.snapshot, "2026-11-26");
+  close(money.payments, 163685340.92);
+  close(money.shipments, 185758987.17);
+  assert.equal(data.leads.at(-1).date, "2026-11-30");
+  assert.equal(data.snapshot, "2026-11-30");
 });
 test("monthly and category filters partition the whole without double counting", () => {
   for (const metric of ["count", "amount"]) {
@@ -173,8 +173,8 @@ test("September close reconciles independently read daily totals and preserves c
       ),
       september[key],
     );
-  assert.equal(data.coverage.moneyCompleteThrough, "2026-09-30");
-  assert.equal(data.coverage.leadsThrough, "2026-11-19");
+  assert.equal(data.coverage.moneyCompleteThrough, "2026-11-30");
+  assert.equal(data.coverage.leadsThrough, "2026-11-30");
   assert.equal(data.forecastMonth, "Ноябрь 2026");
   assert.deepEqual(
     data.forecast.map((r) => r.amount),
@@ -226,8 +226,8 @@ test("October partial period and source dates are preserved", () => {
   const stats = leadStats(leadRows(data, "2026-10"));
   assert.equal(stats.count, 203);
   close(stats.amount, 128927821.59);
-  assert.equal(data.coverage.paymentsThrough, "2026-11-25");
-  assert.equal(data.coverage.shipmentsThrough, "2026-11-25");
+  assert.equal(data.coverage.paymentsThrough, "2026-11-30");
+  assert.equal(data.coverage.shipmentsThrough, "2026-11-30");
   close(
     data.daily.shipments.find((r) => r.date === "2026-10-09").amount,
     29000,
@@ -308,7 +308,7 @@ test("Friday to Thursday reporting week includes October 9 and compares October 
   assert.equal(reportingWeekStart("2026-10-15"), "2026-10-09");
   assert.equal(reportingWeekStart("2026-10-16"), "2026-10-16");
   assert.equal(reportingWeekStart("2027-01-01"), "2027-01-01");
-  assert.equal(weeks(data)[0], "2026-11-20");
+  assert.equal(weeks(data)[0], "2026-11-27");
   for (const [metric, current, previous] of [
     ["payments", 2901649, 1065767.5],
     ["shipments", 1892350, 9347750],

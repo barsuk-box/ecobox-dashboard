@@ -1,7 +1,7 @@
 {
   "fact": 9600282,
   "plan": 20432293,
-  "decemberPlan": 30000000,
+  "decemberPlan": 48307681,
   "targetDeal": 8790150,
   "categories": [
     {
@@ -29,21 +29,21 @@
   "decemberCategories": [
     {
       "name": "Подтверждённые",
-      "weight": 1,
-      "count": 9,
-      "nominal": 5057978
+      "weight": 0.8,
+      "count": 8,
+      "nominal": 3495922
     },
     {
       "name": "С риском",
       "weight": 0.5,
-      "count": 7,
-      "nominal": 14418410
+      "count": 15,
+      "nominal": 16349355.5
     },
     {
       "name": "Неподтверждённые",
       "weight": 0.2,
-      "count": 17,
-      "nominal": 12157592.95
+      "count": 24,
+      "nominal": 22183275.95
     }
   ]
 }

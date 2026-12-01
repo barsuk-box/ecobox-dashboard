@@ -29,7 +29,7 @@ function Delta({ value, count }) {
 export default function Weekly({ data }) {
   const options = weeks(data),
     [start, setStart] = useState(options[0]);
-  const balance = history.snapshots.find(s => s.date === data.snapshot)?.productionBalance;
+  const balance = history.snapshots.find(s => s.date === data.pipelineSnapshot)?.productionBalance;
   const metrics = [
     ["payments", "Поступления"],
     ["shipments", "Отгрузки без блинов"],
@@ -168,7 +168,7 @@ export default function Weekly({ data }) {
                 balance ?? data.pipeline.find((s) => s.stage === "Производство")?.amount,
               )}
             </strong>
-            <p>На {date(data.snapshot)} · {balance == null ? "воронка продаж" : "производственный отчёт"}</p>
+            <p>На {date(data.pipelineSnapshot)} · {balance == null ? "воронка продаж" : "производственный отчёт"}</p>
             <small>
               Указан остаток после выпуска — повторно выпуск не вычитается. По площадкам не распределён.
             </small>

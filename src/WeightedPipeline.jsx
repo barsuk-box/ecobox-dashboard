@@ -33,12 +33,12 @@ export default function WeightedPipeline() {
   </div>;
 }
 
-function Categories({ categories }) {
+function Categories({ categories, date = "25 ноября" }) {
   return (
     <div className="weighted-grid">
       {categories.map((row) => <div key={row.name}>
         <b>{row.name}</b><span>Сделки: {row.count} · вес {integer(row.weight * 100)}%</span>
-        <small>Номинал на 25 ноября · {money(row.nominal)}</small>
+        <small>Номинал на {date} · {money(row.nominal)}</small>
         {row.previous != null && <small>На 19 ноября · {money(row.previous)}</small>}
         <strong>{money(row.nominal * row.weight)}</strong><small>Взвешенная сумма</small>
       </div>)}
@@ -56,6 +56,6 @@ export function DecemberPipeline() {
       <div><span>До плана</span><strong>{money(report.decemberPlan - forecast)}</strong></div>
     </div>
     <h3>Категории прогноза декабря</h3>
-    <Categories categories={categories} />
+    <Categories categories={categories} date="1 декабря" />
   </div>;
 }

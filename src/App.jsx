@@ -1,3 +1,4 @@
+import NovemberReview from "./NovemberReview.jsx";
 import LeadExplorer from "./LeadExplorer.jsx";
 import React, { useState, useMemo, useEffect } from "react";
 import {
@@ -27,10 +28,10 @@ import {
 } from "lucide-react";
 import sourceData from "./data/dashboard.json";
 import { adjustedStages } from "./production.js";
-import { withoutPancakeShipments } from "./shipmentScope.js";
+import { reportingScope } from "./shipmentScope.js";
 const data = {
-  ...withoutPancakeShipments(sourceData),
-  pipeline: adjustedStages(sourceData.pipeline, sourceData.snapshot),
+  ...reportingScope(sourceData),
+  pipeline: adjustedStages(sourceData.pipeline, sourceData.pipelineSnapshot),
 };
 import {
   sum,
@@ -117,6 +118,7 @@ const fullDate = (s) =>
     month: "long",
     year: "numeric",
   });
+const pipelineLabel = fullDate(data.pipelineSnapshot);
 const snapshotLabel = fullDate(data.snapshot);
 const monthLabel = (s) =>
   new Date(s + "-01T12:00:00").toLocaleDateString("ru-RU", {
@@ -518,7 +520,7 @@ function SourceModal({ close }) {
           </dd>
           <dt>Воронка и прогноз</dt>
           <dd>
-            Срез на {snapshotLabel}; прогноз —{" "}
+            Срез на {pipelineLabel}; прогноз —{" "}
             {data.forecastMonth.toLowerCase()}
           </dd>
         </dl>
@@ -543,11 +545,7 @@ function SourceModal({ close }) {
           остатком денег. Заявки без суммы учтены в количестве; денежный итог
           включает только заполненные суммы.
         </p>
-        <p>
-          «Блины» на 48,678 млн ₽ указаны в исходнике отдельно от производства и
-          не включены повторно в итог основной воронки. Дополнительные стадии
-          также показаны отдельно.
-        </p>
+
       </section>
     </div>
   );
@@ -744,11 +742,12 @@ export default function App() {
             <div className="hero-index">ЭБ / 26</div>
           </section>
           {tab === "history" ? (
-            <History />
+            <History data={data} />
           ) : tab === "weekly" ? (
             <Weekly data={data} />
           ) : (
             <>
+              {tab === "overview" && <NovemberReview data={data} />}
               <div className="report-toolbar">
                 <div>
                   <h2>
@@ -758,7 +757,7 @@ export default function App() {
                   </h2>
                   <span>
                     {tab === "pipeline"
-                      ? `На ${snapshotLabel}`
+                      ? `На ${pipelineLabel}`
                       : month === "all"
                         ? `${monthLabel(data.coverage.firstMonth)} — ${monthLabel(data.coverage.lastMonth)}`
                         : new Date(month + "-01T12:00:00").toLocaleDateString(
@@ -829,7 +828,7 @@ export default function App() {
                       index={0}
                       label="Основная воронка"
                       value={compact(pipe)}
-                      sub={`${integer(pipeCount)} сделок · ${day(data.snapshot)}`}
+                      sub={`${integer(pipeCount)} сделок · ${day(data.pipelineSnapshot)}`}
                       icon={Filter}
                       color={colors[0]}
                     />
@@ -888,7 +887,7 @@ export default function App() {
                       index={3}
                       label="Основная воронка"
                       value={compact(pipe)}
-                      sub={`${integer(pipeCount)} сделок · срез ${day(data.snapshot)}`}
+                      sub={`${integer(pipeCount)} сделок · срез ${day(data.pipelineSnapshot)}`}
                       icon={Filter}
                       color={colors[3]}
                     />
@@ -986,7 +985,7 @@ export default function App() {
                   </Panel>
                   <Panel
                     title="Воронка продаж"
-                    sub={`Состояние на ${snapshotLabel}`}
+                    sub={`Состояние на ${pipelineLabel}`}
                     action={
                       <button
                         className="icon-button"
@@ -1080,7 +1079,7 @@ export default function App() {
                     title="Взвешенный пайплайн ноября" sub="Сделки на 25 ноября 2026" className="detail-panel">
                     <WeightedPipeline />
                   </Panel>
-                  <Panel title="Взвешенный пайплайн декабря" sub="Сделки на 25 ноября 2026" className="detail-panel">
+                  <Panel title="Взвешенный пайплайн декабря" sub="Прогноз отдела продаж на 1 декабря 2026 · продуктовый состав не указан" className="detail-panel">
                     <DecemberPipeline />
                   </Panel>
                   <Panel
@@ -1151,11 +1150,7 @@ export default function App() {
                           <small>{r.count} сдел.</small>
                         </div>
                       ))}
-                      <div>
-                        <span>Блины · дополнение к производству</span>
-                        <strong>{compact(data.productionSupplement)} ₽</strong>
-                        <small>Количество в источнике не указано</small>
-                      </div>
+
                     </div>
                   </Panel>
                 </>

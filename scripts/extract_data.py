@@ -13,6 +13,7 @@ parser.add_argument('source', type=Path)
 parser.add_argument('--complete-through', help='Confirmed closing date of monetary data, YYYY-MM-DD')
 parser.add_argument('--snapshot', help='Confirmed snapshot date if Pipeline A1 is missing, YYYY-MM-DD')
 parser.add_argument('--output', type=Path, default=Path('src/data/dashboard.json'))
+parser.add_argument('--previous-report', type=Path, help='Prior dashboard JSON for workbooks without a pipeline sheet')
 args = parser.parse_args()
 source = args.source
 if args.complete_through: datetime.strptime(args.complete_through, '%Y-%m-%d')
@@ -27,7 +28,8 @@ with zipfile.ZipFile(source) as z:
         cells = {}
         for c in ET.fromstring(z.read(f'xl/worksheets/sheet{i}.xml')).findall('.//m:c',ns):
             f,v = c.find('m:f',ns),c.find('m:v',ns)
-            if f is not None: value = '='+(f.text or '')
+            if f is not None and not f.text and v is not None and v.text is not None: value=float(v.text)
+            elif f is not None: value = '='+(f.text or '')
             elif c.attrib.get('t')=='inlineStr': value = ''.join(t.text or '' for t in c.findall('.//m:t',ns))
             elif v is None or v.text is None: continue
             elif c.attrib.get('t')=='s': value=ss[int(v.text)]
@@ -65,7 +67,7 @@ for r in sorted(int(c[1:]) for c in z if re.fullmatch(r'A\d+',c) and int(c[1:])>
     if not isinstance(d,(float,int)): continue
     items=[{'name':n,'count':num(z.get(f'{col(2+i*2)}{r}')),'amount':num(z.get(f'{col(3+i*2)}{r}'))} for i,n in enumerate(cats)]
     if any(v['count'] is not None or v['amount'] is not None for v in items): leads.append({'date':date(d),'items':items})
-p=sheets['Pipeline']
+p=sheets.get('Pipeline', {})
 if args.snapshot:
     datetime.strptime(args.snapshot, '%Y-%m-%d')
     snap=args.snapshot
@@ -78,10 +80,18 @@ def numeric(v):
     if isinstance(v, (int, float)): return v
     if isinstance(v, str): return float(re.sub(r'\s+', '', v).replace(',', '.'))
     raise ValueError(f'Expected numeric pipeline value: {v!r}')
-pipeline=[{'stage':p[f'A{r}'].strip(),'count':numeric(p.get(f'B{r}')),'amount':numeric(p.get(f'C{r}'))} for r in range(3,9)]
-extra=[{'stage':p[f'A{r}'].strip(),'count':p[f'B{r}'],'amount':p[f'C{r}']} for r in range(10,13)]
-forecast=[{'name':p[f'A{r}'],'amount':numeric(p[f'B{r}'])} for r in range(14,17)]
-forecast_month = str(p['B13']).strip() + ' ' + snap[:4]
+if p:
+    pipeline=[{'stage':p[f'A{r}'].strip(),'count':numeric(p.get(f'B{r}')),'amount':numeric(p.get(f'C{r}'))} for r in range(3,9)]
+    extra=[{'stage':p[f'A{r}'].strip(),'count':p[f'B{r}'],'amount':p[f'C{r}']} for r in range(10,13)]
+    forecast=[{'name':p[f'A{r}'],'amount':numeric(p[f'B{r}'])} for r in range(14,17)]
+    forecast_month = str(p['B13']).strip() + ' ' + snap[:4]
+    pipeline_date=snap
+    supplement=p.get('E8')
+else:
+    if not args.previous_report: raise ValueError('Missing Pipeline: supply --previous-report')
+    prior=json.loads(args.previous_report.read_text('utf8'))
+    pipeline,extra,forecast,forecast_month,supplement=[prior[k] for k in ['pipeline','pipelineExtra','forecast','forecastMonth','productionSupplement']]
+    pipeline_date=prior.get('pipelineSnapshot',prior['snapshot'])
 monthly=[]; ms='ПоступленияОтгрузки - месяц'
 for c in range(2,14):
     month=date(sheets[ms][f'{col(c)}2'])[:7]
@@ -109,7 +119,7 @@ for m in monthly:
         if abs(delta)>.01: corrections.append({'month':m['month'],'metric':key,'monthly':m[key],'daily':raw,'difference':delta})
 available_months=[m['month'] for m in monthly if m['payments'] is not None or m['shipments'] is not None]
 coverage={'leadsFrom':leads[0]['date'],'leadsThrough':leads[-1]['date'],'paymentsThrough':daily['payments'][-1]['date'],'shipmentsThrough':daily['shipments'][-1]['date'],'moneyCompleteThrough':args.complete_through,'firstMonth':min(available_months),'lastMonth':max(available_months)}
-data={'snapshot':snap,'coverage':coverage,'sourceHash':hashlib.sha256(source.read_bytes()).hexdigest(),'categories':cats,'leads':leads,'pipeline':pipeline,'pipelineExtra':extra,'productionSupplement':p.get('E8'),'forecastMonth':forecast_month,'forecast':forecast,'monthly':monthly,'daily':daily,'reconciliation':corrections}
+data={'snapshot':snap,'coverage':coverage,'sourceHash':hashlib.sha256(source.read_bytes()).hexdigest(),'categories':cats,'leads':leads,'pipeline':pipeline,'pipelineExtra':extra,'productionSupplement':supplement,'pipelineSnapshot':pipeline_date,'forecastMonth':forecast_month,'forecast':forecast,'monthly':monthly,'daily':daily,'reconciliation':corrections}
 args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps({'snapshot':snap,'leadsDates':[leads[0]['date'],leads[-1]['date']],'leadAmount':total([total([i['amount'] for i in r['items']]) for r in leads]),'leadCount':total([total([i['count'] for i in r['items']]) for r in leads]),'payments':total([m['payments'] for m in monthly]),'shipments':total([m['shipments'] for m in monthly]),'reconciliation':corrections},ensure_ascii=False,indent=2))

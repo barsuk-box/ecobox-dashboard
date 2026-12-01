@@ -1,21 +1,24 @@
 import { sum } from "./metrics.js";
 
-// Source JSON stays intact. All dashboard views share this shipment scope.
-export function withoutPancakeShipments(source) {
+const included = name => name.trim().toLowerCase() !== "блины";
+const total = values => values.some(v => typeof v === "number")
+  ? Math.round(sum(values) * 100) / 100 : null;
+
+export function reportingScope(source) {
+  const daily = {};
+  for (const key of ["payments", "shipments"]) {
+    daily[key] = source.daily[key].map(row => {
+      const values = row.values.slice(0, 6);
+      return { ...row, values, amount: total(values) };
+    }).filter(row => row.amount != null);
+  }
   return {
-    ...source,
-    monthly: source.monthly.map((month) => {
-      const items = month.items.map((item) => item.name.trim().toLowerCase() === "блины" ? { ...item, shipments: null } : item);
-      return { ...month, items, shipments: month.shipments == null ? null : Math.round(sum(items.map((i) => i.shipments)) * 100) / 100 };
+    ...source, daily,
+    categories: source.categories.filter(included),
+    leads: source.leads.map(row => ({ ...row, items: row.items.filter(i => included(i.name)) })),
+    monthly: source.monthly.map(month => {
+      const items = month.items.filter(i => included(i.name));
+      return { ...month, items, payments: total(items.map(i => i.payments)), shipments: total(items.map(i => i.shipments)) };
     }),
-    daily: {
-      ...source.daily,
-      // Approved source schema: column H / values index 6 contains pancakes.
-      shipments: source.daily.shipments.map((row) => ({
-        ...row,
-        values: row.values.map((value, index) => index === 6 ? null : value),
-        amount: row.amount == null ? null : Math.round(sum(row.values.filter((_, index) => index !== 6)) * 100) / 100,
-      })),
-    },
   };
 }

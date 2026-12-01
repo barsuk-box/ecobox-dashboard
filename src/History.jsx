@@ -95,7 +95,7 @@ function Comparison({
               {series.map((s) => (
                 <th key={s.year}>{s.year}</th>
               ))}
-              <th>2026 / 2025</th>
+              {series.length === 3 && <th>2026 / 2025</th>}
             </tr>
           </thead>
           <tbody>
@@ -105,13 +105,13 @@ function Comparison({
                 {series.map((s) => (
                   <td key={s.year}>{format(s.values[j], count)}</td>
                 ))}
-                <td>
+                {series.length === 3 && <td>
                   {j < completeThrough &&
                   series[2].values[j] != null &&
                   series[1].values[j] > 0
                     ? `${((series[2].values[j] / series[1].values[j] - 1) * 100).toFixed(0)}%`
                     : "—"}
-                </td>
+                </td>}
               </tr>
             ))}
           </tbody>
@@ -120,8 +120,8 @@ function Comparison({
     </>
   );
 }
-export default function History() {
-  const [end, setEnd] = useState(history.completedMonths),
+export default function History({ data }) {
+  const [end, setEnd] = useState(11),
     [metric, setMetric] = useState("amount");
   const labels = {
     amount: "Сумма по отчёту",
@@ -134,8 +134,7 @@ export default function History() {
         <div>
           <h2>Три года в сравнении</h2>
           <p>
-            Поступления дополнены за сентябрь · данные общего отчёта на 15
-            октября 2026
+            Поступления по ноябрь 2026 · регистры по историческим отчётам
           </p>
         </div>
         <label>
@@ -145,7 +144,7 @@ export default function History() {
             value={end}
             onChange={(e) => setEnd(Number(e.target.value))}
           >
-            {months.slice(0, history.completedMonths).map((m, i) => (
+            {months.slice(0, 11).map((m, i) => (
               <option value={i + 1} key={m}>
                 {i === 0 ? "Январь" : `Январь — ${m.toLowerCase()}`}
               </option>
@@ -157,53 +156,17 @@ export default function History() {
         <div className="history-heading">
           <div>
             <span className="eyebrow">01 / ПОСТУПЛЕНИЯ</span>
-            <h2>Как растёт денежный поток</h2>
+            <h2>Поступления за 2026 год</h2>
             <p>
-              Сравниваем одинаковые месяцы каждого года. Сентябрь 2026 добавлен
-              из общего отчёта.
+              Без направления «Блины». Для поступлений за 2024–2025 годы состав по направлениям не подтверждён.
             </p>
           </div>
         </div>
         <Comparison
-          series={history.receipts.map((s) => ({ ...s, values: s.months }))}
+          series={[{year: 2026, values: data.monthly.map(m => m.payments)}]}
           end={end}
         />
-        <details>
-          <summary>
-            Дополнительные поступления и исходные итоги на 11 сентября
-          </summary>
-          <p>
-            АО РТ указано в источнике отдельно, без распределения по месяцам.
-            Эти суммы не включены в сравнение выше. Итоги 2024 и 2025 — за
-            полный год, 2026 — за январь–август.
-          </p>
-          <div className="history-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Год</th>
-                  <th>Итог без АО РТ</th>
-                  <th>АО РТ</th>
-                  <th>Всего</th>
-                </tr>
-              </thead>
-              <tbody>
-                {history.receipts.map((s) => (
-                  <tr key={s.year}>
-                    <th>{s.year}</th>
-                    <td>{format(s.reportedTotal)}</td>
-                    <td>{format(s.additional)}</td>
-                    <td>{format(s.reportedWithAdditional)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p>
-            Месячные суммы в источнике округлены до рубля; итоговые значения
-            сохранены с копейками.
-          </p>
-        </details>
+
       </section>
       <section className="panel history-section">
         <div className="history-heading">
@@ -245,7 +208,7 @@ export default function History() {
           }))}
           end={
             metric === "amount"
-              ? end
+              ? Math.min(end, history.completedMonths)
               : Math.min(end, history.registersActivityCompletedMonths)
           }
           completeThrough={
