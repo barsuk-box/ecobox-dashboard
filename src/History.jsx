@@ -41,8 +41,8 @@ function Comparison({
     <>
       <div className="history-cards">
         {series.map((s, i) => {
-          const value = total(s.values, end),
-            previous = i ? total(series[i - 1].values, end) : null;
+          const value = end === 12 && s.annual != null ? s.annual : total(s.values, end),
+            previous = i ? (end === 12 ? series[i - 1].annual : null) ?? total(series[i - 1].values, end) : null;
           return (
             <article key={s.year} style={{ "--year-color": palette[i] }}>
               <span>{s.year}</span>
@@ -115,6 +115,11 @@ function Comparison({
               </tr>
             ))}
           </tbody>
+          {series.some(s => s.annual != null) && <tfoot><tr>
+            <th>Итого за год</th>
+            {series.map(s => <td key={s.year}>{format(s.annual)}</td>)}
+            <td>—</td>
+          </tr></tfoot>}
         </table>
       </div>
     </>
@@ -144,7 +149,7 @@ export default function History({ data }) {
             value={end}
             onChange={(e) => setEnd(Number(e.target.value))}
           >
-            {months.slice(0, 11).map((m, i) => (
+            {months.map((m, i) => (
               <option value={i + 1} key={m}>
                 {i === 0 ? "Январь" : `Январь — ${m.toLowerCase()}`}
               </option>
@@ -156,14 +161,18 @@ export default function History({ data }) {
         <div className="history-heading">
           <div>
             <span className="eyebrow">01 / ПОСТУПЛЕНИЯ</span>
-            <h2>Поступления за 2026 год</h2>
+            <h2>Поступления за 2024–2026 годы</h2>
             <p>
-              Без направления «Блины». Для поступлений за 2024–2025 годы состав по направлениям не подтверждён.
+              Без направления «Блины». За 2026 год учтены поступления по 30 ноября.
             </p>
           </div>
         </div>
         <Comparison
-          series={[{year: 2026, values: data.monthly.map(m => m.payments)}]}
+          series={[
+            ...history.receipts.filter(s => s.year < 2026).map(s => ({year: s.year, values: s.months, annual: s.reportedTotal})),
+            {year: 2026, values: data.monthly.map(m => m.payments)},
+          ]}
+          completeThrough={11}
           end={end}
         />
 

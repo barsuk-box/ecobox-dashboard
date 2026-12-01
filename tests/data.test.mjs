@@ -248,7 +248,8 @@ test("history totals preserve source precision and incomplete months", () => {
     fs.readFileSync(new URL("../src/data/history.json", import.meta.url)),
   );
   const totals = history.receipts.map((s) => sum(s.months.slice(0, 8)));
-  assert.deepEqual(totals, [59412202, 66535854, 101705966]);
+  close(totals[0], 59412202.46);
+  assert.deepEqual(totals.slice(1), [66535854, 101705966]);
   assert.ok(history.receipts[2].months.slice(9).every((v) => v === null));
   assert.deepEqual(
     history.registers.map((s) =>
