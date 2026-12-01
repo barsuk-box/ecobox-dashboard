@@ -1,10 +1,12 @@
+import { reportCount } from "./reportCount.js";
 import React from "react";
 import { leadRows, leadStats, monthStats, money, integer } from "./metrics.js";
 
 export default function NovemberReview({data}) {
-  const rows = ["2026-10","2026-11"].map(month => ({
-    ...monthStats(data, month), ...leadStats(leadRows(data, month)),
-  }));
+  const rows = ["2026-10","2026-11"].map(month => {
+    const leads = leadStats(leadRows(data, month));
+    return { ...monthStats(data, month), ...leads, count: reportCount(data, month, "all", leads.count) };
+  });
   return <section className="panel">
     <h2>Итоги ноября</h2>
     <p>Факт за месяц без направления «Блины»</p>

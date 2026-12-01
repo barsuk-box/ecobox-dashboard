@@ -1,3 +1,4 @@
+import { reportCount } from "./reportCount.js";
 import NovemberReview from "./NovemberReview.jsx";
 import LeadExplorer from "./LeadExplorer.jsx";
 import React, { useState, useMemo, useEffect } from "react";
@@ -49,7 +50,7 @@ import Weekly from "./Weekly.jsx";
 import History from "./History.jsx";
 import WeightedPipeline, { DecemberPipeline } from "./WeightedPipeline.jsx";
 import PipelineTrend from "./PipelineTrend.jsx";
-import ProductionTrend from "./ProductionTrend.jsx";
+
 
 const colors = [
   "#528bff",
@@ -91,6 +92,7 @@ const tabs = [
     icon: ChartNoAxesCombined,
   },
   { id: "pipeline", label: "Воронка продаж", short: "Воронка", icon: Filter },
+  { id: "weighted", label: "Взвешенный пайплайн", short: "Прогноз", icon: SlidersHorizontal },
   { id: "money", label: "Денежный поток", short: "Деньги", icon: Wallet },
   {
     id: "history",
@@ -100,6 +102,7 @@ const tabs = [
   },
 ];
 const titles = {
+  weighted: ["Взвешенный пайплайн", "Прогноз поступлений с учётом вероятности оплаты."],
   history: ["Динамика в перспективе", "Поступления и регистры · 2024–2026."],
   weekly: ["Неделя в фокусе", "Движение денег, спрос и выполнение заказов."],
   overview: ["Пульс бизнеса", "Всё, что важно. В одном пространстве."],
@@ -584,10 +587,14 @@ export default function App() {
     ms = monthStats(data, month),
     pipe = sum(data.pipeline.map((p) => p.amount)),
     pipeCount = sum(data.pipeline.map((p) => p.count));
-  const points = useMemo(
-    () => groupLeads(rows, granularity, metric),
-    [rows, granularity, metric],
-  );
+  const scope = tab === "leads" ? category : "all";
+  const count = reportCount(data, month, scope, stats.count);
+  const points = useMemo(() => {
+    const grouped = groupLeads(rows, granularity, metric);
+    return granularity === "month" && metric === "count"
+      ? grouped.map(p => ({ ...p, value: reportCount(data, p.key, scope, p.value) }))
+      : grouped;
+  }, [rows, granularity, metric, scope]);
   const months = data.monthly.filter(
     (m) => m.payments !== null || m.shipments !== null,
   );
@@ -741,7 +748,16 @@ export default function App() {
             </div>
             <div className="hero-index">ЭБ / 26</div>
           </section>
-          {tab === "history" ? (
+          {tab === "weighted" ? (
+            <>
+              <Panel title="Взвешенный пайплайн декабря" sub="Прогноз ОП на 1 декабря 2026 · продуктовый состав не указан" className="detail-panel">
+                <DecemberPipeline />
+              </Panel>
+              <details className="panel"><summary>Ноябрь · архив прогноза</summary>
+                <Panel title="Взвешенный пайплайн ноября" sub="Сделки на 25 ноября 2026"><WeightedPipeline /></Panel>
+              </details>
+            </>
+          ) : tab === "history" ? (
             <History data={data} />
           ) : tab === "weekly" ? (
             <Weekly data={data} />
@@ -863,7 +879,7 @@ export default function App() {
                       index={0}
                       label="Сумма новых заявок"
                       value={compact(stats.amount)}
-                      sub={`${integer(stats.count)} заявок · данные по ${day(data.coverage.leadsThrough)}`}
+                      sub={`${integer(count)} заявок · данные по ${day(data.coverage.leadsThrough)}`}
                       icon={ChartNoAxesCombined}
                       color={colors[0]}
                     />
@@ -899,7 +915,7 @@ export default function App() {
                 <div className="chart-layout">
                   <Panel
                     title="Динамика заявок"
-                    sub="Как меняется входящий спрос"
+                    sub="По дням и направлениям — записи Excel. Уточнённый итог октября — 175 заявок."
                     action={
                       <Segment
                         value={metric}
@@ -1075,20 +1091,6 @@ export default function App() {
               )}
               {tab === "pipeline" && (
                 <>
-                  <Panel
-                    title="Взвешенный пайплайн ноября" sub="Сделки на 25 ноября 2026" className="detail-panel">
-                    <WeightedPipeline />
-                  </Panel>
-                  <Panel title="Взвешенный пайплайн декабря" sub="Прогноз отдела продаж на 1 декабря 2026 · продуктовый состав не указан" className="detail-panel">
-                    <DecemberPipeline />
-                  </Panel>
-                  <Panel
-                    title="Воронка производства"
-                    sub="История стоимости продукции в работе"
-                    className="detail-panel"
-                  >
-                    <ProductionTrend data={data} />
-                  </Panel>
                   <Panel
                     title="Динамика стадий по неделям"
                     sub="Суммы и количество сделок на даты отчётов"
