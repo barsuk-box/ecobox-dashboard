@@ -915,7 +915,7 @@ export default function App() {
                 <div className="chart-layout">
                   <Panel
                     title="Динамика заявок"
-                    sub="По дням и направлениям — записи Excel. Уточнённый итог октября — 175 заявок."
+                    sub="По дням и направлениям — записи Excel. Уточнённый итог ноября — 175 заявок."
                     action={
                       <Segment
                         value={metric}

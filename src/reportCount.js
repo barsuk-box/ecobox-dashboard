@@ -1,7 +1,7 @@
 import { leadRows, leadStats } from "./metrics.js";
 
 // Approved monthly totals have no daily or product allocation.
-const confirmedCounts = { "2026-10": 175 };
+const confirmedCounts = { "2026-11": 175 };
 
 export function reportCount(data, month, category, rawCount) {
   if (category !== "all") return rawCount;
