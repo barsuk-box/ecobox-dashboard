@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { money, integer } from "./metrics.js";
 import { weeks, shift, weeklyMetric, outputMetric } from "./weekly.js";
-import history from "./data/pipeline-history.json";
+
 import output from "./data/production-output.json";
 import production from "./data/production-sites.json";
 import WeeklyFlow from "./WeeklyFlow.jsx";
-import ProductionTrend from "./ProductionTrend.jsx";
+import ProductionTrend, { productionRows } from "./ProductionTrend.jsx";
 import "./weekly.css";
 const date = (s) =>
   new Date(s + "T12:00:00").toLocaleDateString("ru-RU", {
@@ -29,7 +29,7 @@ function Delta({ value, count }) {
 export default function Weekly({ data }) {
   const options = weeks(data),
     [start, setStart] = useState(options[0]);
-  const balance = history.snapshots.find(s => s.date === data.pipelineSnapshot)?.productionBalance;
+  const latestProduction = productionRows.filter(row => row.id <= data.snapshot).at(-1);
   const metrics = [
     ["payments", "Поступления"],
     ["shipments", "Отгрузки без блинов"],
@@ -165,10 +165,10 @@ export default function Weekly({ data }) {
             <h3>Остаток в производстве после выпуска</h3>
             <strong>
               {money(
-                balance ?? data.pipeline.find((s) => s.stage === "Производство")?.amount,
+                latestProduction?.amount,
               )}
             </strong>
-            <p>На {date(data.pipelineSnapshot)} · {balance == null ? "воронка продаж" : "производственный отчёт"}</p>
+            <p>На {date(latestProduction.id)}</p>
             <small>
               Указан остаток после выпуска — повторно выпуск не вычитается. По площадкам не распределён.
             </small>

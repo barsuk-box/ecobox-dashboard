@@ -750,7 +750,7 @@ export default function App() {
           </section>
           {tab === "weighted" ? (
             <>
-              <Panel title="Взвешенный пайплайн декабря" sub="Прогноз ОП на 1 декабря 2026 · продуктовый состав не указан" className="detail-panel">
+              <Panel title="Взвешенный пайплайн декабря" sub="Прогноз ОП на 3 декабря 2026 · продуктовый состав не указан" className="detail-panel">
                 <DecemberPipeline />
               </Panel>
               <details className="panel"><summary>Ноябрь · архив прогноза</summary>

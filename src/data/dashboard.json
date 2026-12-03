@@ -1,15 +1,15 @@
 {
-  "snapshot": "2026-11-30",
+  "snapshot": "2026-12-03",
   "coverage": {
     "leadsFrom": "2026-01-12",
-    "leadsThrough": "2026-11-30",
-    "paymentsThrough": "2026-11-30",
-    "shipmentsThrough": "2026-11-30",
+    "leadsThrough": "2026-12-03",
+    "paymentsThrough": "2026-12-03",
+    "shipmentsThrough": "2026-12-02",
     "moneyCompleteThrough": "2026-11-30",
     "firstMonth": "2026-01",
-    "lastMonth": "2026-11"
+    "lastMonth": "2026-12"
   },
-  "sourceHash": "d2526aaadda44de64733fd9b9f5f3d036c878befb46f6039b76fe9d639287e1d",
+  "sourceHash": "c80e2c9e6ec1e561272456d2aa6211fbf4b8336b55f69e6f7dedfcaddbef9a21",
   "categories": [
     "Реготоп",
     "Контрактное производство",
@@ -10100,6 +10100,141 @@
           "amount": null
         }
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 8.0,
+          "amount": 2311439.25
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 4.0,
+          "amount": 23850.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": 1.0,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 8.0,
+          "amount": 4995678.44
+        },
+        {
+          "name": "Контрактное производство",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 2.0,
+          "amount": 368969.0
+        },
+        {
+          "name": "Контрактное производство",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
     }
   ],
   "pipeline": [
@@ -10636,42 +10771,42 @@
       "items": [
         {
           "name": "регистры",
-          "payments": null,
-          "shipments": null
+          "payments": 996310.86,
+          "shipments": 1189870.0
         },
         {
           "name": "контракт",
-          "payments": null,
-          "shipments": null
+          "payments": 0,
+          "shipments": 0
         },
         {
           "name": "постоматы",
-          "payments": null,
-          "shipments": null
+          "payments": 0,
+          "shipments": 0
         },
         {
           "name": "экобоксы",
-          "payments": null,
-          "shipments": null
+          "payments": 39200.0,
+          "shipments": 0
         },
         {
           "name": "металлокассеты",
-          "payments": null,
-          "shipments": null
+          "payments": 0,
+          "shipments": 0
         },
         {
           "name": "корзины для конд",
-          "payments": null,
-          "shipments": null
+          "payments": 0,
+          "shipments": 0
         },
         {
           "name": "блины",
-          "payments": null,
-          "shipments": null
+          "payments": 0,
+          "shipments": 1981280.0
         }
       ],
-      "payments": null,
-      "shipments": null
+      "payments": 1035510.86,
+      "shipments": 3171150.0
     }
   ],
   "daily": {
@@ -13080,6 +13215,32 @@
           null,
           null
         ]
+      },
+      {
+        "date": "2026-12-01",
+        "amount": 630484.86,
+        "values": [
+          591284.86,
+          null,
+          null,
+          39200.0,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "amount": 405026.0,
+        "values": [
+          405026.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       }
     ],
     "shipments": [
@@ -15471,6 +15632,32 @@
           null,
           666200.0,
           23206.0,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "amount": 2951600.0,
+        "values": [
+          970320.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1981280.0
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "amount": 219550.0,
+        "values": [
+          219550.0,
+          null,
+          null,
+          null,
+          null,
           null,
           null
         ]

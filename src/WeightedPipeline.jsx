@@ -48,14 +48,15 @@ function Categories({ categories, date = "25 ноября" }) {
 
 export function DecemberPipeline() {
   const categories = report.decemberCategories;
-  const forecast = categories.reduce((sum, row) => sum + row.nominal * row.weight, 0);
+  const forecast = report.decemberFact + categories.reduce((sum, row) => sum + row.nominal * row.weight, 0);
   return <div className="weighted">
     <div className="weighted-grid">
-      <div><span>Взвешенный прогноз декабря</span><strong>{money(forecast)}</strong><small>{integer(forecast / report.decemberPlan * 100)}% плана</small></div>
+      <div><span>Поступило по сводке ОП</span><strong>{money(report.decemberFact)}</strong></div>
+      <div><span>Прогноз декабря с учётом факта</span><strong>{money(forecast)}</strong><small>{integer(forecast / report.decemberPlan * 100)}% плана</small></div>
       <div><span>План декабря</span><strong>{money(report.decemberPlan)}</strong></div>
       <div><span>До плана</span><strong>{money(report.decemberPlan - forecast)}</strong></div>
     </div>
     <h3>Категории прогноза декабря</h3>
-    <Categories categories={categories} date="1 декабря" />
+    <Categories categories={categories} date="3 декабря" />
   </div>;
 }

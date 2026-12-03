@@ -41,7 +41,7 @@ function Comparison({
     <>
       <div className="history-cards">
         {series.map((s, i) => {
-          const value = end === 12 && s.annual != null ? s.annual : total(s.values, end),
+          const value = end === 12 && s.year === 2026 && s.partialYear ? null : end === 12 && s.annual != null ? s.annual : total(s.values, end),
             previous = i ? (end === 12 ? series[i - 1].annual : null) ?? total(series[i - 1].values, end) : null;
           return (
             <article key={s.year} style={{ "--year-color": palette[i] }}>
@@ -163,14 +163,14 @@ export default function History({ data }) {
             <span className="eyebrow">01 / ПОСТУПЛЕНИЯ</span>
             <h2>Поступления за 2024–2026 годы</h2>
             <p>
-              Без направления «Блины». За 2026 год учтены поступления по 30 ноября.
+              Без направления «Блины». За 2026 год учтены поступления по 3 декабря (декабрь неполный).
             </p>
           </div>
         </div>
         <Comparison
           series={[
             ...history.receipts.filter(s => s.year < 2026).map(s => ({year: s.year, values: s.months, annual: s.reportedTotal})),
-            {year: 2026, values: data.monthly.map(m => m.payments)},
+            {year: 2026, partialYear: true, values: data.monthly.map(m => m.payments)},
           ]}
           completeThrough={11}
           end={end}

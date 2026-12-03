@@ -90,13 +90,13 @@ test("weekly null differs from recorded zero and percentages have a valid base",
 
 test("source control totals and date coverage", () => {
   const stats = leadStats(leadRows(data));
-  assert.equal(stats.count, 2048);
-  close(stats.amount, 1726201516.02);
+  assert.equal(stats.count, 2071);
+  close(stats.amount, 1733901452.71);
   const money = monthStats(data);
-  close(money.payments, 163685340.92);
-  close(money.shipments, 185758987.17);
-  assert.equal(data.leads.at(-1).date, "2026-11-30");
-  assert.equal(data.snapshot, "2026-11-30");
+  close(money.payments, 164720851.78);
+  close(money.shipments, 188930137.17);
+  assert.equal(data.leads.at(-1).date, "2026-12-03");
+  assert.equal(data.snapshot, "2026-12-03");
 });
 test("monthly and category filters partition the whole without double counting", () => {
   for (const metric of ["count", "amount"]) {
@@ -137,17 +137,11 @@ test("daily weekly monthly charts preserve totals, including week across month b
   ]);
 });
 test("future blank data remains null; recorded zero is preserved", () => {
-  assert.deepEqual(monthStats(data, "2026-12"), {
+  assert.deepEqual(monthStats(data, "2027-01"), {
     payments: null,
     shipments: null,
   });
-  assert.ok(
-    data.monthly
-      .slice(11)
-      .every((m) =>
-        m.items.every((i) => i.payments === null && i.shipments === null),
-      ),
-  );
+  assert.deepEqual(monthStats(data, "2026-12"), { payments: 1035510.86, shipments: 3171150 });
   assert.ok(
     data.monthly.some((m) =>
       m.items.some((i) => i.payments === 0 || i.shipments === 0),
@@ -174,7 +168,7 @@ test("September close reconciles independently read daily totals and preserves c
       september[key],
     );
   assert.equal(data.coverage.moneyCompleteThrough, "2026-11-30");
-  assert.equal(data.coverage.leadsThrough, "2026-11-30");
+  assert.equal(data.coverage.leadsThrough, "2026-12-03");
   assert.equal(data.forecastMonth, "Ноябрь 2026");
   assert.deepEqual(
     data.forecast.map((r) => r.amount),
@@ -226,8 +220,8 @@ test("October partial period and source dates are preserved", () => {
   const stats = leadStats(leadRows(data, "2026-10"));
   assert.equal(stats.count, 203);
   close(stats.amount, 128927821.59);
-  assert.equal(data.coverage.paymentsThrough, "2026-11-30");
-  assert.equal(data.coverage.shipmentsThrough, "2026-11-30");
+  assert.equal(data.coverage.paymentsThrough, "2026-12-03");
+  assert.equal(data.coverage.shipmentsThrough, "2026-12-02");
   close(
     data.daily.shipments.find((r) => r.date === "2026-10-09").amount,
     29000,

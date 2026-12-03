@@ -30,20 +30,21 @@
     {
       "name": "Подтверждённые",
       "weight": 0.8,
-      "count": 8,
-      "nominal": 3495922
+      "count": 6,
+      "nominal": 2486912
     },
     {
       "name": "С риском",
       "weight": 0.5,
-      "count": 15,
-      "nominal": 16349355.5
+      "count": 20,
+      "nominal": 18949352
     },
     {
       "name": "Неподтверждённые",
       "weight": 0.2,
-      "count": 24,
-      "nominal": 22183275.95
+      "count": 22,
+      "nominal": 21670922.95
     }
-  ]
+  ],
+  "decemberFact": 1440536
 }

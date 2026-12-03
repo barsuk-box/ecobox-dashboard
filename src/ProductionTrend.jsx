@@ -16,7 +16,11 @@ const series = [
   },
   { key: "output", noteKey: "outputPeriod", label: "Выпуск за неделю", color: "#f1b96a" },
 ];
-const productionRows = history.snapshots.map((snapshot) => ({
+const snapshots = new Map(history.snapshots.map(s => [s.date, s]));
+for (const period of output.periods) {
+  if (period.productionBalance != null) snapshots.set(period.end, { date: period.end, productionBalance: period.productionBalance });
+}
+export const productionRows = [...snapshots.values()].sort((a,b) => a.date.localeCompare(b.date)).map((snapshot) => ({
   id: snapshot.date,
   label: new Date(snapshot.date + "T12:00:00").toLocaleDateString("ru-RU"),
   short: snapshot.date.slice(8) + "." + snapshot.date.slice(5, 7),

@@ -9,7 +9,7 @@ test("weekly view compares periods and shows honest missing-data states", async 
     .getByRole("button", { name: "Недельная динамика" })
     .click();
   await expect(page.getByLabel("Неделя сравнения")).toHaveValue("2026-11-27");
-  await expect(page.locator('[data-metric="output"]')).toContainText("Нет данных");
+  await expect(page.locator('[data-metric="output"]')).toContainText("1 146 290");
   await page.getByLabel("Неделя сравнения").selectOption("2026-10-09");
   await expect(
     page.getByRole("heading", { name: "Регистры", level: 2 }),
@@ -52,7 +52,7 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
     page.getByRole("heading", { name: "Пульс бизнеса." }),
   ).toBeVisible();
   await expect(page.locator(".kpi").first()).toContainText("1 702");
-  await expect(page.locator(".snapshot")).toContainText("30.11.2026");
+  await expect(page.locator(".snapshot")).toContainText("03.12.2026");
   await expect(page.locator(".coverage-note")).toContainText(
     "30 сентября 2026",
   );
