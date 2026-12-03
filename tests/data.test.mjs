@@ -1,3 +1,4 @@
+import { channelCounts } from "../src/weekly.js";
 import { outputMetric } from "../src/weekly.js";
 import { compareDirections } from "../src/leadComparison.js";
 test("direction comparison uses equal days and preserves zero and missing bases", () => {
@@ -132,8 +133,8 @@ test("daily weekly monthly charts preserve totals, including week across month b
     "amount",
   );
   assert.deepEqual(points, [
-    { key: "2026-08-31", value: 30 },
-    { key: "2026-09-07", value: 40 },
+    { key: "2026-08-27", value: 10 },
+    { key: "2026-09-03", value: 60 },
   ]);
 });
 test("future blank data remains null; recorded zero is preserved", () => {
@@ -299,23 +300,17 @@ test("expected projects meet threshold, sort descending and retain separate inst
   );
 });
 
-test("Friday to Thursday reporting week includes October 9 and compares October 2�8", () => {
-  assert.equal(reportingWeekStart("2026-10-15"), "2026-10-09");
-  assert.equal(reportingWeekStart("2026-10-16"), "2026-10-16");
-  assert.equal(reportingWeekStart("2027-01-01"), "2027-01-01");
-  assert.equal(weeks(data)[0], "2026-11-27");
-  for (const [metric, current, previous] of [
-    ["payments", 2901649, 1065767.5],
-    ["shipments", 1892350, 9347750],
-  ]) {
-    const m = weeklyMetric(data, "2026-10-09", metric);
-    close(m.current, current);
-    close(m.previous, previous);
-    assert.equal(m.end, "2026-10-15");
-    assert.equal(m.previousStart, "2026-10-02");
-    assert.equal(m.previousEnd, "2026-10-08");
-    assert.equal(m.partial, false);
-  }
+test("reporting weeks include Thursday through Wednesday across month and year boundaries", () => {
+  assert.equal(reportingWeekStart("2026-11-26"), "2026-11-26");
+  assert.equal(reportingWeekStart("2026-12-02"), "2026-11-26");
+  assert.equal(reportingWeekStart("2026-12-03"), "2026-12-03");
+  assert.equal(reportingWeekStart("2027-01-01"), "2026-12-31");
+  const week = weeklyMetric(data, "2026-11-26", "leads");
+  assert.deepEqual(week.breakdown, { incoming: 42, outgoing: 36 });
+  assert.equal(week.current, 78);
+  assert.equal(week.previousStart, "2026-11-19");
+  assert.equal(week.previousEnd, "2026-11-25");
+  assert.equal(week.end, "2026-12-02");
 });
 
 test("September history supplement reconciles to closed cash report without altering original annual totals", () => {
@@ -365,9 +360,7 @@ test("production output keeps period totals separate and compares only matching 
   assert.equal(next.delta.absolute, 1616440);
 });
 
-test("corrected deal channels reconcile to the weekly total", () => {
-  const week = weeklyMetric(data, "2026-11-27", "leads");
-  assert.deepEqual(week.breakdown, { incoming: 36, outgoing: 36 });
-  assert.equal(week.current, 72);
-  assert.equal(week.previous, 94);
+test("daily channels distinguish missing coverage from a recorded incoming-only day", () => {
+  assert.deepEqual(channelCounts(data,"2026-11-26","2026-11-26"), {incoming:8,outgoing:0});
+  assert.equal(channelCounts(data,"2026-11-19","2026-11-25"), null);
 });

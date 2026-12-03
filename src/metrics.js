@@ -1,3 +1,4 @@
+import { reportingWeekStart } from "./calendar.js";
 export const sum = (a) =>
   a.reduce((s, v) => s + (typeof v === "number" ? v : 0), 0);
 export const money = (v) =>
@@ -37,9 +38,7 @@ export function groupLeads(rows, granularity, metric) {
     let key = row.date;
     if (granularity === "month") key = key.slice(0, 7);
     if (granularity === "week") {
-      const d = new Date(key + "T12:00:00Z");
-      d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-      key = d.toISOString().slice(0, 10);
+      key = reportingWeekStart(key);
     }
     buckets.set(
       key,

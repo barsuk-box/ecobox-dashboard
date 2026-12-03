@@ -137,6 +137,10 @@ available_months=[m['month'] for m in monthly if m['payments'] is not None or m[
 coverage={'leadsFrom':leads[0]['date'],'leadsThrough':leads[-1]['date'],'paymentsThrough':daily['payments'][-1]['date'],'shipmentsThrough':daily['shipments'][-1]['date'],'moneyCompleteThrough':args.complete_through,'firstMonth':min(available_months),'lastMonth':max(available_months)}
 data={'snapshot':snap,'coverage':coverage,'sourceHash':hashlib.sha256(source.read_bytes()).hexdigest(),'categories':cats,'leads':leads,'pipeline':pipeline,'pipelineExtra':extra,'productionSupplement':supplement,'pipelineSnapshot':pipeline_date,'forecastMonth':forecast_month,'forecast':forecast,'monthly':monthly,'daily':daily,'reconciliation':corrections}
 data['outgoingLeads']=outgoing_rows
+if outgoing_rows:
+    channel_dates=[date(v) for cell,v in sheets['Исходящие заявки'].items() if re.fullmatch(r'A\d+',cell) and isinstance(v,(int,float))]
+    coverage['outgoingFrom']=min(channel_dates)
+    coverage['outgoingThrough']=max(channel_dates)
 args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps({'snapshot':snap,'leadsDates':[leads[0]['date'],leads[-1]['date']],'leadAmount':total([total([i['amount'] for i in r['items']]) for r in leads]),'leadCount':total([total([i['count'] for i in r['items']]) for r in leads]),'payments':total([m['payments'] for m in monthly]),'shipments':total([m['shipments'] for m in monthly]),'reconciliation':corrections},ensure_ascii=False,indent=2))

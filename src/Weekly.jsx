@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { money, integer } from "./metrics.js";
-import { weeks, shift, weeklyMetric, outputMetric } from "./weekly.js";
+import { latestCompleteWeek, weeks, shift, weeklyMetric, outputMetric } from "./weekly.js";
 
 import output from "./data/production-output.json";
 import production from "./data/production-sites.json";
@@ -28,7 +28,7 @@ function Delta({ value, count }) {
 }
 export default function Weekly({ data }) {
   const options = weeks(data),
-    [start, setStart] = useState(options[0]);
+    [start, setStart] = useState(options.includes(latestCompleteWeek(data.snapshot)) ? latestCompleteWeek(data.snapshot) : options[0]);
   const latestProduction = productionRows.filter(row => row.id <= data.snapshot).at(-1);
   const metrics = [
     ["payments", "Поступления"],
@@ -40,7 +40,7 @@ export default function Weekly({ data }) {
       <div className="weekly-toolbar">
         <div>
           <h2>Неделя в сравнении</h2>
-          <p>Пятница — четверг · срез {date(data.snapshot)}</p>
+          <p>Четверг — среда · срез {date(data.snapshot)}</p>
         </div>
         <label>
           Неделя

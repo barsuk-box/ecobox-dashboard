@@ -3,7 +3,7 @@ import history from "./data/pipeline-history.json";
 import { adjustedStages } from "./production.js";
 import { money } from "./metrics.js";
 import TrendChart from "./TrendChart.jsx";
-import { reportingWeekStart, weeklyMetric, outputMetric } from "./weekly.js";
+import { reportingWeekStart, weeklyMetric } from "./weekly.js";
 import output from "./data/production-output.json";
 
 const series = [
@@ -32,7 +32,8 @@ export const productionRows = [...snapshots.values()].sort((a,b) => a.date.local
 
 export default function ProductionTrend({ data }) {
   const rows = productionRows.map((row) => {
-    const start = reportingWeekStart(row.id);
+    const report = output.periods.find(p => p.end === row.id);
+    const start = report?.start ?? reportingWeekStart(row.id);
     const cutoff = [row.id, data.snapshot].sort()[0];
     const payments = weeklyMetric(
       { ...data, snapshot: cutoff },
@@ -44,8 +45,8 @@ export default function ProductionTrend({ data }) {
       label: `${start.slice(8)}.${start.slice(5, 7)} — ${row.short}${row.id > cutoff ? " · дата отчёта" : ""}`,
       payments: payments.current,
       paymentPeriod: `Записи с ${start.slice(8)}.${start.slice(5, 7)} по ${payments.end.slice(8)}.${payments.end.slice(5, 7)}`,
-      output: outputMetric(output.periods, start, cutoff).current,
-      outputPeriod: "Начало периода выпуска · " + outputMetric(output.periods, start, cutoff).start.split("-").reverse().join("."),
+      output: report?.amount ?? null,
+      outputPeriod: "Начало периода выпуска · " + start.split("-").reverse().join("."),
     };
   });
   return (
@@ -70,7 +71,7 @@ export default function ProductionTrend({ data }) {
         ))}
       </div>
       <p className="panel-note">
-        Поступления и выпуск — суммы за неделю с пятницы до даты среза. Остаток
+        На этом графике поступления и выпуск показаны за даты производственного отчёта. Остаток
         в производстве — стоимость на дату среза, а не недельная выработка.
         Неполные периоды подписаны датами; пропуски выпуска не равны нулю. Рост
         выработки оценивается по выпуску. Поступления включают авансы и оплаты

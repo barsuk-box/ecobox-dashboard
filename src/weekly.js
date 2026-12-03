@@ -1,15 +1,9 @@
 import weeklyDeals from "./data/weekly-deals.json" with { type: "json" };
 import { sum } from "./metrics.js";
-export function shift(date, days) {
-  const d = new Date(date + "T12:00:00Z");
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
+import { shift, reportingWeekStart } from "./calendar.js";
+export { shift, reportingWeekStart, latestCompleteWeek } from "./calendar.js";
 export function monday(date) {
   return shift(date, -((new Date(date + "T12:00:00Z").getUTCDay() + 6) % 7));
-}
-export function reportingWeekStart(date) {
-  return shift(date, -((new Date(date + "T12:00:00Z").getUTCDay() + 2) % 7));
 }
 export function weeks(data) {
   const result = [];
@@ -28,6 +22,13 @@ export function change(current, previous) {
     percent:
       previous === 0 ? null : ((current - previous) / Math.abs(previous)) * 100,
   };
+}
+export function channelCounts(data, from, through, category = "all") {
+  if (!data.coverage.outgoingFrom || from < data.coverage.outgoingFrom || through > data.coverage.outgoingThrough || through < from) return null;
+  const count = rows => sum(rows.filter(row => row.date >= from && row.date <= through)
+    .flatMap(row => row.items.filter(item => category === "all" || item.name === category).map(item => item.count)));
+  const outgoing = count(data.outgoingLeads ?? []);
+  return { incoming: count(data.leads) - outgoing, outgoing };
 }
 // Each metric uses its own source cutoff; the comparison has the same number of calendar days.
 export function weeklyMetric(data, start, metric, group = "all") {
@@ -68,11 +69,7 @@ export function weeklyMetric(data, start, metric, group = "all") {
   };
   const current = value(start, end),
     previous = value(previousStart, previousEnd);
-  const outgoingRows = dealWeek && !breakdown
-    ? (data.outgoingLeads ?? []).filter(row => row.date >= start && row.date <= end)
-    : [];
-  const outgoing = sum(outgoingRows.flatMap(row => row.items.map(i => i.count)));
-  const channels = breakdown ?? (outgoingRows.length ? {incoming: current - outgoing, outgoing} : null);
+  const channels = breakdown ?? (dealWeek ? channelCounts(data, start, end) : null);
   return {
     ...(channels ? { breakdown: channels } : {}),
     current,

@@ -7,7 +7,9 @@
     "shipmentsThrough": "2026-12-02",
     "moneyCompleteThrough": "2026-11-30",
     "firstMonth": "2026-01",
-    "lastMonth": "2026-12"
+    "lastMonth": "2026-12",
+    "outgoingFrom": "2026-11-26",
+    "outgoingThrough": "2026-12-02"
   },
   "sourceHash": "dd3ca2cf0a7b065686e3d84440a082da8a5983d41762fa8bd04a1fb6bb4e5ae9",
   "categories": [

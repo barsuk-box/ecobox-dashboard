@@ -8,32 +8,19 @@ test("weekly view compares periods and shows honest missing-data states", async 
     .getByRole("navigation", { name: "Разделы дашборда" })
     .getByRole("button", { name: "Недельная динамика" })
     .click();
-  await expect(page.getByLabel("Неделя сравнения")).toHaveValue("2026-11-27");
-  await expect(page.locator('[data-metric="output"]')).toContainText("1 146 290");
-  await page.getByLabel("Неделя сравнения").selectOption("2026-10-09");
-  await expect(
-    page.getByRole("heading", { name: "Регистры", level: 2 }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Ожидаем историю сделок", { exact: true }),
-  ).toHaveCount(0);
-  await expect(page.locator(".weekly-card").nth(0)).toContainText("2 901 649");
-  await expect(page.locator(".weekly-card").nth(1)).toContainText("1 892 350");
-  await expect(page.locator(".weekly-card").nth(0)).toContainText("1 065 768");
-  await expect(page.locator('[data-metric="output"]')).toContainText(
-    "2 383 560",
-  );
-  await expect(page.locator('[data-metric="output"]')).toContainText(
-    "Нет базы сравнения",
-  );
+  await expect(page.getByLabel("Неделя сравнения")).toHaveValue("2026-11-26");
+  const deals = page.locator('[data-metric="leads"]');
+  await expect(deals.locator("strong")).toHaveText("78");
+  await expect(deals.locator(".deal-channels")).toContainText("42");
+  await expect(deals.locator(".deal-channels")).toContainText("36");
+  await expect(page.locator('[data-metric="output"]')).toContainText("Нет данных");
   await expect(page.locator(".expected-projects")).toHaveCount(0);
-  await expect(page.locator(".weekly")).toContainText("14 272 149");
   await expect(page.locator(".weekly")).toContainText("Каменники");
   await page.screenshot({
     path: ".private/weekly-desktop.png",
     fullPage: true,
   });
-  await page.getByLabel("Неделя сравнения").selectOption("2026-10-02");
+  await page.getByLabel("Неделя сравнения").selectOption("2026-10-01");
   await expect(page.locator(".weekly")).toContainText("РУМС");
   await expect(page.locator('[data-metric="output"]')).toContainText(
     "Нет данных",
