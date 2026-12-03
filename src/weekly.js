@@ -68,8 +68,13 @@ export function weeklyMetric(data, start, metric, group = "all") {
   };
   const current = value(start, end),
     previous = value(previousStart, previousEnd);
+  const outgoingRows = dealWeek && !breakdown
+    ? (data.outgoingLeads ?? []).filter(row => row.date >= start && row.date <= end)
+    : [];
+  const outgoing = sum(outgoingRows.flatMap(row => row.items.map(i => i.count)));
+  const channels = breakdown ?? (outgoingRows.length ? {incoming: current - outgoing, outgoing} : null);
   return {
-    ...(breakdown ? { breakdown } : {}),
+    ...(channels ? { breakdown: channels } : {}),
     current,
     previous,
     end,

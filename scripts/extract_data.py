@@ -60,13 +60,29 @@ def date(v): return (datetime(1899,12,30)+timedelta(days=v)).strftime('%Y-%m-%d'
 def num(v): return v if isinstance(v,(int,float)) else None
 def total(vals): return round(sum(v for v in vals if v is not None),2)
 
-z=sheets['Новые заявки']; cats=[z[col(i)+'1'] for i in range(2,18,2)]
-leads=[]
-for r in sorted(int(c[1:]) for c in z if re.fullmatch(r'A\d+',c) and int(c[1:])>=4):
-    d=z.get(f'A{r}')
-    if not isinstance(d,(float,int)): continue
-    items=[{'name':n,'count':num(z.get(f'{col(2+i*2)}{r}')),'amount':num(z.get(f'{col(3+i*2)}{r}'))} for i,n in enumerate(cats)]
-    if any(v['count'] is not None or v['amount'] is not None for v in items): leads.append({'date':date(d),'items':items})
+def read_leads(z):
+    cats=[z[col(i)+'1'] for i in range(2,18,2)]
+    leads=[]
+    for r in sorted(int(c[1:]) for c in z if re.fullmatch(r'A\d+',c) and int(c[1:])>=4):
+        d=z.get(f'A{r}')
+        if not isinstance(d,(float,int)): continue
+        items=[{'name':n,'count':num(z.get(f'{col(2+i*2)}{r}')),'amount':num(z.get(f'{col(3+i*2)}{r}'))} for i,n in enumerate(cats)]
+        if any(v['count'] is not None or v['amount'] is not None for v in items): leads.append({'date':date(d),'items':items})
+    return cats,leads
+
+cats,leads=read_leads(sheets['Новые заявки'])
+outgoing_rows=[]
+if 'Исходящие заявки' in sheets:
+    directions,outgoing_rows=read_leads(sheets['Исходящие заявки'])
+    if directions != cats: raise ValueError('Lead directions differ between source sheets')
+    by_date={row['date']:row for row in leads}
+    for outgoing in outgoing_rows:
+        row=by_date.setdefault(outgoing['date'], {'date':outgoing['date'],'items':[{'name':n,'count':None,'amount':None} for n in cats]})
+        for item,addition in zip(row['items'],outgoing['items']):
+            for key in ('count','amount'):
+                values=[item[key],addition[key]]
+                if any(v is not None for v in values): item[key]=total(values)
+    leads=sorted(by_date.values(), key=lambda row:row['date'])
 p=sheets.get('Pipeline', {})
 if args.snapshot:
     datetime.strptime(args.snapshot, '%Y-%m-%d')
@@ -120,6 +136,7 @@ for m in monthly:
 available_months=[m['month'] for m in monthly if m['payments'] is not None or m['shipments'] is not None]
 coverage={'leadsFrom':leads[0]['date'],'leadsThrough':leads[-1]['date'],'paymentsThrough':daily['payments'][-1]['date'],'shipmentsThrough':daily['shipments'][-1]['date'],'moneyCompleteThrough':args.complete_through,'firstMonth':min(available_months),'lastMonth':max(available_months)}
 data={'snapshot':snap,'coverage':coverage,'sourceHash':hashlib.sha256(source.read_bytes()).hexdigest(),'categories':cats,'leads':leads,'pipeline':pipeline,'pipelineExtra':extra,'productionSupplement':supplement,'pipelineSnapshot':pipeline_date,'forecastMonth':forecast_month,'forecast':forecast,'monthly':monthly,'daily':daily,'reconciliation':corrections}
+data['outgoingLeads']=outgoing_rows
 args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps({'snapshot':snap,'leadsDates':[leads[0]['date'],leads[-1]['date']],'leadAmount':total([total([i['amount'] for i in r['items']]) for r in leads]),'leadCount':total([total([i['count'] for i in r['items']]) for r in leads]),'payments':total([m['payments'] for m in monthly]),'shipments':total([m['shipments'] for m in monthly]),'reconciliation':corrections},ensure_ascii=False,indent=2))

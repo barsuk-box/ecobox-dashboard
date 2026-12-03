@@ -16,6 +16,7 @@ export function reportingScope(source) {
     ...source, daily,
     categories: source.categories.filter(included),
     leads: source.leads.map(row => ({ ...row, items: row.items.filter(i => included(i.name)) })),
+    outgoingLeads: (source.outgoingLeads ?? []).map(row => ({ ...row, items: row.items.filter(i => included(i.name)) })),
     monthly: source.monthly.map(month => {
       const items = month.items.filter(i => included(i.name));
       return { ...month, items, payments: total(items.map(i => i.payments)), shipments: total(items.map(i => i.shipments)) };

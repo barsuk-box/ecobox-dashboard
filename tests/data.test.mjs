@@ -90,8 +90,8 @@ test("weekly null differs from recorded zero and percentages have a valid base",
 
 test("source control totals and date coverage", () => {
   const stats = leadStats(leadRows(data));
-  assert.equal(stats.count, 2071);
-  close(stats.amount, 1733901452.71);
+  assert.equal(stats.count, 2095);
+  close(stats.amount, 1734033403.71);
   const money = monthStats(data);
   close(money.payments, 164720851.78);
   close(money.shipments, 188930137.17);
@@ -363,4 +363,11 @@ test("production output keeps period totals separate and compares only matching 
   );
   assert.equal(next.previous, 2383560);
   assert.equal(next.delta.absolute, 1616440);
+});
+
+test("corrected deal channels reconcile to the weekly total", () => {
+  const week = weeklyMetric(data, "2026-11-27", "leads");
+  assert.deepEqual(week.breakdown, { incoming: 36, outgoing: 36 });
+  assert.equal(week.current, 72);
+  assert.equal(week.previous, 94);
 });
