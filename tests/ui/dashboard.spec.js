@@ -196,14 +196,14 @@ test("historical receipts and registers compare matching periods", async ({
   await expect(page.locator(".history-cards").nth(1)).toContainText(
     "77 039 262",
   );
-  await expect(page.locator(".history-general-september")).toContainText(
-    "65 857 711",
-  );
-  await expect(page.locator(".history-general-september")).toContainText(
-    "144 заявки",
-  );
   await page.getByLabel("Показатель РегОтоп").selectOption("requests");
-  await expect(page.locator(".history-cards").nth(1)).toContainText("694");
+  const registers = page.locator(".history-section").last();
+  await expect(registers.getByRole("row").filter({hasText:"Сентябрь"}).locator("td").nth(2)).toHaveText("144");
+  await expect(registers.getByRole("row").filter({hasText:"Ноябрь"}).locator("td").nth(2)).toHaveText("203");
+  await page.getByLabel("Показатель РегОтоп").selectOption("pipeline");
+  const october = registers.getByRole("row").filter({hasText:"Октябрь"});
+  await expect(october.locator("td").nth(2)).toHaveText("—");
+  await expect(october.locator("td").nth(3)).toHaveText("70 447 932 ₽");
   await page.getByLabel("Период сравнения").selectOption("1");
   await expect(page.locator(".history-cards").first()).toContainText(
     "3 599 385",

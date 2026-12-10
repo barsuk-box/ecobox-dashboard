@@ -32,10 +32,12 @@ function Comparison({
   end,
   count = false,
   completeThrough = history.completedMonths,
+  supplement,
 }) {
   const max = Math.max(
     1,
     ...series.flatMap((s) => s.values.slice(0, end).filter((v) => v != null)),
+    ...(supplement?.values.slice(0,end).filter(v => v != null) ?? []),
   );
   return (
     <>
@@ -48,7 +50,7 @@ function Comparison({
               <span>{s.year}</span>
               <strong>{format(value, count)}</strong>
               <small>
-                {previous > 0 && value != null
+                {previous > 0 && value != null && (s.year !== 2026 || end <= completeThrough)
                   ? `${value >= previous ? "+" : ""}${((value / previous - 1) * 100).toFixed(0)}% к ${s.year - 1} году`
                   : "Январь — " + months[end - 1].toLowerCase()}
               </small>
@@ -63,6 +65,7 @@ function Comparison({
             {s.year}
           </span>
         ))}
+        {supplement && <span><i style={{background:"#cd8545"}}/>{supplement.label}</span>}
       </div>
       <div
         className="history-chart"
@@ -82,6 +85,7 @@ function Comparison({
                   }}
                 />
               ))}
+              {supplement?.values[j] != null && <div title={supplement.label + " · " + format(supplement.values[j])} style={{background:"#cd8545",height:(supplement.values[j]/max*100)+"%"}} />}
             </div>
             <span>{m.slice(0, 3)}</span>
           </div>
@@ -95,6 +99,7 @@ function Comparison({
               {series.map((s) => (
                 <th key={s.year}>{s.year}</th>
               ))}
+              {supplement && <th>{supplement.label}</th>}
               {series.length === 3 && <th>2026 / 2025</th>}
             </tr>
           </thead>
@@ -105,6 +110,7 @@ function Comparison({
                 {series.map((s) => (
                   <td key={s.year}>{format(s.values[j], count)}</td>
                 ))}
+                {supplement && <td>{format(supplement.values[j])}</td>}
                 {series.length === 3 && <td>
                   {j < completeThrough &&
                   series[2].values[j] != null &&
@@ -133,6 +139,17 @@ export default function History({ data }) {
     requests: "Заявки",
     pipeline: "Сумма в воронке",
   };
+  const activityCutoff = history.registersActivityCompletedMonths;
+  const general = data.monthly.map(({month}, index) => {
+    if (index < activityCutoff) return {};
+    const items = data.leads.filter(row => row.date.startsWith(month))
+      .flatMap(row => row.items.filter(item => item.name === "Реготоп"));
+    const sum = key => {
+      const values = items.map(item => item[key]).filter(value => value != null);
+      return values.length ? values.reduce((a,b) => a+b, 0) : null;
+    };
+    return {requests: sum("count"), amount: sum("amount")};
+  });
   return (
     <div className="history">
       <div className="history-toolbar">
@@ -183,8 +200,7 @@ export default function History({ data }) {
             <span className="eyebrow">02 / РЕГИСТРЫ</span>
             <h2>РегОтоп · динамика по годам</h2>
             <p>
-              За октябрь и ноябрь показаны поступления по направлению «Регистры» из реестра оплат. Заявки и воронка
-              сопоставимы по август включительно.
+              За октябрь и ноябрь показаны поступления по направлению «Регистры» из реестра оплат.
             </p>
           </div>
           <label>
@@ -203,51 +219,18 @@ export default function History({ data }) {
           </label>
         </div>
         <h3>{labels[metric]}</h3>
-        {metric !== "amount" &&
-          end > history.registersActivityCompletedMonths && (
-            <p>
-              Для этого показателя сравнение ограничено январём–августом:
-              сопоставимых данных за сентябрь нет.
-            </p>
-          )}
+        {metric === "requests" && <p>До августа включительно — статистика РегОтоп. С сентября — дневные заявки из общего Excel. Декабрь по {data.coverage.leadsThrough.split("-").reverse().join(".")}. Проценты к прошлому году приведены для месяцев с общей методикой.</p>}
+        {metric === "pipeline" && <p>Последний месячный отчёт с суммой воронки охватывает август. С сентября доступны суммы новых заявок из Excel, для них добавлена отдельная колонка. Декабрь по {data.coverage.leadsThrough.split("-").reverse().join(".")}.</p>}
         <Comparison
-          series={history.registers.map((s) => ({
-            year: s.year,
-            values: s.months.map((m) => m[metric]),
+          series={history.registers.map(s => ({
+            year: s.year, partialYear: s.year === 2026,
+            values: s.months.map((m,i) => m[metric] ?? (s.year === 2026 && metric === "requests" ? general[i]?.requests : null)),
           }))}
-          end={
-            metric === "amount"
-              ? Math.min(end, history.completedMonths)
-              : Math.min(end, history.registersActivityCompletedMonths)
-          }
-          completeThrough={
-            metric === "amount"
-              ? history.completedMonths
-              : history.registersActivityCompletedMonths
-          }
+          end={end}
+          completeThrough={metric === "amount" ? history.completedMonths : activityCutoff}
           count={metric === "requests"}
+          supplement={metric === "pipeline" ? {label:"Сумма новых заявок 2026 · Excel", values:general.map(m=>m.amount)} : null}
         />
-        <div className="history-general-september">
-          <h3>Новые заявки РегОтоп по общему отчёту</h3>
-          {["2026-10","2026-11"].map(month => {
-            const values = data.leads.filter(row => row.date.startsWith(month)).flatMap(row => row.items.filter(i=>i.name==="Реготоп"));
-            return <p key={month}>{months[Number(month.slice(5))-1]} · {format(values.reduce((sum,i)=>sum+(i.count??0),0),true)} заявок · {format(values.reduce((sum,i)=>sum+(i.amount??0),0))}</p>;
-          })}
-          <h4>Сентябрь</h4>
-          <p>
-            <strong>
-              {format(history.registersSeptemberGeneral.requests, true)} заявки
-            </strong>{" "}
-            · сумма новых заявок{" "}
-            <strong>
-              {format(history.registersSeptemberGeneral.requestAmount)}
-            </strong>
-          </p>
-          <p>
-            Отдельный показатель из общего отчёта на 15 октября. В исторические
-            итоги заявок и воронки не включён: состав двух отчётов различается.
-          </p>
-        </div>
         <p className="history-footnote">
           «Сумма по отчёту» — показатель из статистики РегОтоп; он не
           объединяется с поступлениями Эко-Бокс. Пустые месяцы обозначены
