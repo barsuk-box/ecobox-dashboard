@@ -5,7 +5,7 @@ const date = s => new Date(s+"T12:00:00").toLocaleDateString("ru-RU");
 export default function LeadComparison({ data, week, category }) {
   const comparison = compareDirections(data, week, category);
   return <section aria-label="Сравнение заявок по направлениям">
-    <h3>Где растут и снижаются заявки</h3>
+    <h3>Заявки по продуктам · Excel</h3>
     <p>{date(week)} — {date(comparison.end)} против {date(comparison.previousStart)} — {date(comparison.previousEnd)}. По заполненным данным; прочерк означает отсутствие значения.</p>
     <div className="lead-comparisons">{comparison.rows.map(row => <article className="lead-direction-card" key={row.name}>
       <h4>{row.name}</h4>

@@ -8,7 +8,7 @@ export function reportingScope(source) {
   const daily = {};
   for (const key of ["payments", "shipments"]) {
     daily[key] = source.daily[key].map(row => {
-      const values = row.values.slice(0, 6);
+      const values = row.values.filter((_, index) => index !== 6);
       return { ...row, values, amount: total(values) };
     }).filter(row => row.amount != null);
   }

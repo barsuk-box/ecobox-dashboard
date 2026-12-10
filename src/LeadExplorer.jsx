@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { channelCounts, latestCompleteWeek, reportingWeekStart, shift } from "./weekly.js";
 import { leadStats, money, integer } from "./metrics.js";
 import TrendChart from "./TrendChart.jsx";
+import crmWeeks from "./data/weekly-deals.json" with { type: "json" };
 import LeadComparison from "./LeadComparison.jsx";
 const date = (s) => new Date(s + "T12:00:00").toLocaleDateString("ru-RU");
 export default function LeadExplorer({ data }) {
@@ -12,11 +13,16 @@ export default function LeadExplorer({ data }) {
   for (let s = reportingWeekStart(data.coverage.leadsFrom); s <= data.snapshot; s = shift(s, 7)) starts.push(s);
   const [week, setWeek] = useState(starts.includes(latestCompleteWeek(data.coverage.leadsThrough)) ? latestCompleteWeek(data.coverage.leadsThrough) : starts[0]);
   const rows = data.leads.map(r => ({ ...r, items: r.items.filter(i => category === "all" || i.name === category) }));
-  const stats = (start, end) => leadStats(rows.filter(r => r.date >= start && r.date <= end));
+  const stats = (start, end) => {
+    const values = leadStats(rows.filter(r => r.date >= start && r.date <= end));
+    const crm = end === shift(start, 6) ? crmWeeks[start] : null;
+    return {...values, count: (category === "all" ? crm?.total : category === "Реготоп" ? crm?.directions["РегОтоп"] : null) ?? values.count};
+  };
   const end = [shift(week, 6), data.coverage.leadsThrough].sort()[0];
   const current = end < week ? null : stats(week, end);
   const previous = current ? stats(shift(week, -7), shift(end, -7)) : null;
-  const channels = channelCounts(data, week, end, category);
+  const crm = end === shift(week, 6) ? crmWeeks[week] : null;
+  const channels = (category === "all" && crm) || channelCounts(data, week, end, category);
   const format = v => metric === "count" ? integer(v) : money(v);
   const chart = starts.slice(-12).map(s => ({ id: s, label: `${date(s)} — ${date(shift(s, 6))}${shift(s,6) > data.coverage.leadsThrough ? " · неполные данные" : ""}`, short: s.slice(8)+"."+s.slice(5,7), value: s > data.coverage.leadsThrough ? null : stats(s, [shift(s,6),data.coverage.leadsThrough].sort()[0])[metric] }));
   return <section className="panel detail-panel">
@@ -30,6 +36,16 @@ export default function LeadExplorer({ data }) {
     <label>Неделя для детализации <select value={week} onChange={e=>setWeek(e.target.value)}>{[...starts].reverse().map(s=><option key={s} value={s}>{date(s)} — {date(shift(s,6))}</option>)}</select></label>
     <div className="trends-readout"><div><span>Выбранная неделя</span><strong>{current ? format(current[metric]) : "Нет данных"}</strong><small>{current && `Записи по ${date(end)}`}</small></div><div><span>Предыдущая, за столько же дней</span><strong>{previous ? format(previous[metric]) : "Нет данных"}</strong></div><div><span>Изменение</span><strong>{current ? format(current[metric]-previous[metric]) : "—"}</strong><small>{previous?.[metric] > 0 ? `${Math.round((current[metric]/previous[metric]-1)*100)}%` : "Нет базы для процента"}</small></div></div>
     <p>{channels ? `Входящие: ${channels.incoming} · Исходящие: ${channels.outgoing}` : "Разбивка по каналам за весь период отсутствует"}</p>
+    {channels?.unclassified > 0 && <p>Без разбивки по каналу · {channels.unclassified}</p>}
+    {crm && category === "all" && <>
+      <h3>Сделки по воронкам ЭкоБокс</h3>
+      <div className="trends-readout">{Object.entries(crm.directions).map(([name, count]) => {
+        const prior = crmWeeks[shift(week,-7)]?.directions[name];
+        return <div key={name}><span>{name}</span><strong>{integer(count)}</strong>
+          <small>{prior == null ? "Нет сопоставимой недели" : `${count > prior ? "+" : ""}${count-prior} к предыдущей неделе`}</small></div>;
+      })}</div>
+    </>}
+    <p>Недельные итоги сделок и воронки с 29 октября взяты из отчёта ЭКОБОКС. Суммы и дневная детализация по продуктам — по строкам Excel. Состав дневных записей может отличаться от недельного отчёта CRM.</p>
     <LeadComparison data={data} week={week} category={category} />
     <h3>По дням: {date(week)} — {date(shift(week,6))}</h3>
     <div className="lead-days" aria-live="polite">{Array.from({length:7},(_,i)=>shift(week,i)).map(day=>{

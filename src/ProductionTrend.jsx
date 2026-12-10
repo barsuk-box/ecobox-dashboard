@@ -3,7 +3,7 @@ import history from "./data/pipeline-history.json";
 import { adjustedStages } from "./production.js";
 import { money } from "./metrics.js";
 import TrendChart from "./TrendChart.jsx";
-import { reportingWeekStart, weeklyMetric } from "./weekly.js";
+import { latestCompleteWeek, shift, weeklyMetric } from "./weekly.js";
 import output from "./data/production-output.json";
 
 const series = [
@@ -33,7 +33,7 @@ export const productionRows = [...snapshots.values()].sort((a,b) => a.date.local
 export default function ProductionTrend({ data }) {
   const rows = productionRows.map((row) => {
     const report = output.periods.find(p => p.end === row.id);
-    const start = report?.start ?? reportingWeekStart(row.id);
+    const start = latestCompleteWeek(row.id);
     const cutoff = [row.id, data.snapshot].sort()[0];
     const payments = weeklyMetric(
       { ...data, snapshot: cutoff },
@@ -42,11 +42,11 @@ export default function ProductionTrend({ data }) {
     );
     return {
       ...row,
-      label: `${start.slice(8)}.${start.slice(5, 7)} — ${row.short}${row.id > cutoff ? " · дата отчёта" : ""}`,
+      label: "Срез на " + row.short + " · неделя " + start.slice(8) + "." + start.slice(5,7) + " — " + shift(start,6).split("-").reverse().slice(0,2).join("."),
       payments: payments.current,
       paymentPeriod: `Записи с ${start.slice(8)}.${start.slice(5, 7)} по ${payments.end.slice(8)}.${payments.end.slice(5, 7)}`,
       output: report?.amount ?? null,
-      outputPeriod: "Начало периода выпуска · " + start.split("-").reverse().join("."),
+      outputPeriod: report ? report.start.split("-").reverse().join(".")+" — "+report.end.split("-").reverse().join(".") : "Нет данных",
     };
   });
   return (
@@ -71,7 +71,7 @@ export default function ProductionTrend({ data }) {
         ))}
       </div>
       <p className="panel-note">
-        На этом графике поступления и выпуск показаны за даты производственного отчёта. Остаток
+        Поступления показаны за последнюю завершённую неделю с четверга по среду на дату среза. У выпуска указан собственный период производственного отчёта. Остаток
         в производстве — стоимость на дату среза, а не недельная выработка.
         Неполные периоды подписаны датами; пропуски выпуска не равны нулю. Рост
         выработки оценивается по выпуску. Поступления включают авансы и оплаты

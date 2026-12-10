@@ -1,17 +1,17 @@
 {
-  "snapshot": "2026-12-03",
+  "snapshot": "2026-12-10",
   "coverage": {
     "leadsFrom": "2026-01-12",
-    "leadsThrough": "2026-12-03",
-    "paymentsThrough": "2026-12-03",
-    "shipmentsThrough": "2026-12-02",
+    "leadsThrough": "2026-12-09",
+    "paymentsThrough": "2026-12-10",
+    "shipmentsThrough": "2026-12-09",
     "moneyCompleteThrough": "2026-11-30",
     "firstMonth": "2026-01",
     "lastMonth": "2026-12",
     "outgoingFrom": "2026-11-26",
     "outgoingThrough": "2026-12-02"
   },
-  "sourceHash": "dd3ca2cf0a7b065686e3d84440a082da8a5983d41762fa8bd04a1fb6bb4e5ae9",
+  "sourceHash": "2fadd2f31815ff5a98a22a3cee53e847c314358cc99a974810ea4438e7fddbbe",
   "categories": [
     "Реготоп",
     "Контрактное производство",
@@ -10198,8 +10198,188 @@
       "items": [
         {
           "name": "Реготоп",
+          "count": 6.0,
+          "amount": 842542.4
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 1.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 8.0,
+          "amount": 1869070.0
+        },
+        {
+          "name": "Контрактное производство",
           "count": 2.0,
-          "amount": 368969.0
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": 3.0,
+          "amount": 56000.0
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 13.0,
+          "amount": 18342905.01
+        },
+        {
+          "name": "Контрактное производство",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Экобоксы",
+          "count": 1.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 9.0,
+          "amount": 4493600.31
+        },
+        {
+          "name": "Контрактное производство",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Экобоксы",
+          "count": 1.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 7.0,
+          "amount": 116915862.0
         },
         {
           "name": "Контрактное производство",
@@ -10343,6 +10523,11 @@
           "name": "блины",
           "payments": null,
           "shipments": null
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
       "payments": 3599385.11,
@@ -10358,17 +10543,17 @@
         },
         {
           "name": "контракт",
-          "payments": 702340.0,
+          "payments": 842565,
           "shipments": 1973918.38
         },
         {
           "name": "постоматы",
-          "payments": 1590094.96,
+          "payments": 1590093.85,
           "shipments": null
         },
         {
           "name": "экобоксы",
-          "payments": 168000.0,
+          "payments": 168000,
           "shipments": 372960.0
         },
         {
@@ -10385,9 +10570,14 @@
           "name": "блины",
           "payments": null,
           "shipments": null
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
-      "payments": 12551555.95,
+      "payments": 12691779.84,
       "shipments": 11949966.3
     },
     {
@@ -10395,22 +10585,22 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 2469312.0,
+          "payments": 2440532.9,
           "shipments": 2627123.0
         },
         {
           "name": "контракт",
-          "payments": 3570757.1,
+          "payments": 3599537.1,
           "shipments": 2298771.1
         },
         {
           "name": "постоматы",
-          "payments": 562371.0,
+          "payments": 562371,
           "shipments": 2007226.1
         },
         {
           "name": "экобоксы",
-          "payments": 244492.0,
+          "payments": 244492,
           "shipments": 171900.0
         },
         {
@@ -10427,9 +10617,14 @@
           "name": "блины",
           "payments": null,
           "shipments": null
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
-      "payments": 6846932.1,
+      "payments": 6846933.0,
       "shipments": 7105020.2
     },
     {
@@ -10437,22 +10632,22 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 9817965.0,
+          "payments": 9817964.45,
           "shipments": 8223544.98
         },
         {
           "name": "контракт",
-          "payments": 7422272.0,
+          "payments": 7282046.35,
           "shipments": 3635204.0
         },
         {
           "name": "постоматы",
-          "payments": 1417857.57,
+          "payments": 1417857.77,
           "shipments": 1625107.42
         },
         {
           "name": "экобоксы",
-          "payments": 365380.0,
+          "payments": 365380,
           "shipments": 132980.0
         },
         {
@@ -10469,9 +10664,14 @@
           "name": "блины",
           "payments": null,
           "shipments": null
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
-      "payments": 19023474.57,
+      "payments": 18883248.57,
       "shipments": 13616836.4
     },
     {
@@ -10484,17 +10684,17 @@
         },
         {
           "name": "контракт",
-          "payments": 2648814.9,
+          "payments": 2648815.1,
           "shipments": 8012899.0
         },
         {
           "name": "постоматы",
-          "payments": 1302455.0,
+          "payments": 1302455,
           "shipments": 985613.0
         },
         {
           "name": "экобоксы",
-          "payments": 889412.0,
+          "payments": 889412.5,
           "shipments": 220500.0
         },
         {
@@ -10511,9 +10711,14 @@
           "name": "блины",
           "payments": null,
           "shipments": null
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
-      "payments": 13281218.9,
+      "payments": 13281219.6,
       "shipments": 24907671.95
     },
     {
@@ -10521,22 +10726,22 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 12760324.0,
+          "payments": 11742429.9,
           "shipments": 6417749.0
         },
         {
           "name": "контракт",
-          "payments": 1651726.0,
+          "payments": 2419619.35,
           "shipments": 5582246.2
         },
         {
           "name": "постоматы",
-          "payments": 306843.0,
+          "payments": 306843,
           "shipments": 1063221.0
         },
         {
           "name": "экобоксы",
-          "payments": 770600.0,
+          "payments": 770600,
           "shipments": 590300.0
         },
         {
@@ -10546,16 +10751,21 @@
         },
         {
           "name": "корзины для конд",
-          "payments": 159630.0,
+          "payments": 159630,
           "shipments": null
         },
         {
           "name": "блины",
           "payments": null,
           "shipments": null
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": 250000
         }
       ],
-      "payments": 15649123.0,
+      "payments": 15649122.25,
       "shipments": 13838832.2
     },
     {
@@ -10563,12 +10773,12 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 10127563.9,
+          "payments": 10115881.9,
           "shipments": 7736936.0
         },
         {
           "name": "контракт",
-          "payments": 1323332.0,
+          "payments": 1335014,
           "shipments": 3229941.5
         },
         {
@@ -10578,7 +10788,7 @@
         },
         {
           "name": "экобоксы",
-          "payments": 1375980.0,
+          "payments": 1375980,
           "shipments": 993700.0
         },
         {
@@ -10588,13 +10798,18 @@
         },
         {
           "name": "корзины для конд",
-          "payments": 70000.0,
+          "payments": 70000,
           "shipments": 42380.0
         },
         {
           "name": "блины",
           "payments": null,
           "shipments": null
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
       "payments": 13472567.09,
@@ -10620,7 +10835,7 @@
         },
         {
           "name": "экобоксы",
-          "payments": 223800.0,
+          "payments": 223800,
           "shipments": 1337500.0
         },
         {
@@ -10630,16 +10845,21 @@
         },
         {
           "name": "корзины для конд",
-          "payments": 0,
+          "payments": null,
           "shipments": 96830.0
         },
         {
           "name": "блины",
-          "payments": 24339000.0,
+          "payments": null,
           "shipments": 15708720.0
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
-      "payments": 41620709.4,
+      "payments": 17281709.4,
       "shipments": 29010122.3
     },
     {
@@ -10647,7 +10867,7 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 8038131.0,
+          "payments": 8038131,
           "shipments": 6893353.0
         },
         {
@@ -10657,12 +10877,12 @@
         },
         {
           "name": "постоматы",
-          "payments": 0,
+          "payments": null,
           "shipments": 0
         },
         {
           "name": "экобоксы",
-          "payments": 525200.0,
+          "payments": 525200,
           "shipments": 142090.0
         },
         {
@@ -10672,13 +10892,18 @@
         },
         {
           "name": "корзины для конд",
-          "payments": 0,
+          "payments": null,
           "shipments": 0
         },
         {
           "name": "блины",
           "payments": null,
           "shipments": 15298800.0
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
       "payments": 12358875.89,
@@ -10689,12 +10914,12 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 6904157.5,
+          "payments": 6505597.5,
           "shipments": 16482160.0
         },
         {
           "name": "контракт",
-          "payments": 36600.0,
+          "payments": 36600,
           "shipments": 353569.5
         },
         {
@@ -10704,12 +10929,12 @@
         },
         {
           "name": "экобоксы",
-          "payments": 617600.0,
+          "payments": 1016160,
           "shipments": 888500.0
         },
         {
           "name": "металлокассеты",
-          "payments": 0,
+          "payments": null,
           "shipments": null
         },
         {
@@ -10719,11 +10944,16 @@
         },
         {
           "name": "блины",
-          "payments": 6954000.0,
+          "payments": null,
           "shipments": 1654320.0
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
-      "payments": 14512357.5,
+      "payments": 7558357.5,
       "shipments": 19378549.5
     },
     {
@@ -10731,41 +10961,46 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 10287141.41,
+          "payments": 10481791.41,
           "shipments": 9050060.0
         },
         {
           "name": "контракт",
-          "payments": 107600.0,
+          "payments": 107600,
           "shipments": 0
         },
         {
           "name": "постоматы",
-          "payments": 186610.0,
+          "payments": 186610,
           "shipments": 0
         },
         {
           "name": "экобоксы",
-          "payments": 176800.0,
+          "payments": 176800,
           "shipments": 666200.0
         },
         {
           "name": "металлокассеты",
-          "payments": 0,
+          "payments": null,
           "shipments": 23206.0
         },
         {
           "name": "корзины для конд",
-          "payments": 10990.0,
+          "payments": 10990,
           "shipments": 0
         },
         {
           "name": "блины",
           "payments": null,
           "shipments": 14034880.0
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
-      "payments": 10769141.41,
+      "payments": 10963791.41,
       "shipments": 23774346.0
     },
     {
@@ -10773,114 +11008,123 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 996310.86,
-          "shipments": 1189870.0
+          "payments": 5621582.86,
+          "shipments": 1988920.0
         },
         {
           "name": "контракт",
-          "payments": 0,
+          "payments": 9625,
           "shipments": 0
         },
         {
           "name": "постоматы",
-          "payments": 0,
-          "shipments": 0
+          "payments": 2400,
+          "shipments": 162210.0
         },
         {
           "name": "экобоксы",
-          "payments": 39200.0,
+          "payments": 39200,
           "shipments": 0
         },
         {
           "name": "металлокассеты",
-          "payments": 0,
+          "payments": null,
           "shipments": 0
         },
         {
           "name": "корзины для конд",
-          "payments": 0,
+          "payments": null,
           "shipments": 0
         },
         {
           "name": "блины",
-          "payments": 0,
+          "payments": null,
           "shipments": 1981280.0
+        },
+        {
+          "name": "тиры",
+          "shipments": null,
+          "payments": null
         }
       ],
-      "payments": 1035510.86,
-      "shipments": 3171150.0
+      "payments": 5672807.86,
+      "shipments": 4132410.0
     }
   ],
   "daily": {
     "payments": [
       {
         "date": "2026-01-14",
-        "amount": 232545.0,
         "values": [
-          232545.0,
+          232545,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 232545
       },
       {
         "date": "2026-01-15",
-        "amount": 156274.0,
         "values": [
-          156274.0,
+          156274,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 156274
       },
       {
         "date": "2026-01-16",
-        "amount": 111570.0,
         "values": [
-          111570.0,
+          111570,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 111570
       },
       {
         "date": "2026-01-21",
-        "amount": 31400.0,
         "values": [
-          31400.0,
+          31400,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 31400
       },
       {
         "date": "2026-01-22",
-        "amount": 110625.0,
         "values": [
-          110625.0,
+          110625,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 110625
       },
       {
         "date": "2026-01-27",
-        "amount": 1119195.01,
         "values": [
           1119195.01,
           null,
@@ -10888,25 +11132,27 @@
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 1119195.01
       },
       {
         "date": "2026-01-28",
-        "amount": 868820.0,
         "values": [
-          868820.0,
+          868820,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 868820
       },
       {
         "date": "2026-01-30",
-        "amount": 968956.1,
         "values": [
           968956.1,
           null,
@@ -10914,168 +11160,195 @@
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 968956.1
       },
       {
         "date": "2026-02-02",
-        "amount": 77755.52,
         "values": [
-          66500.0,
+          66500,
           null,
           11255.52,
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 77755.52
       },
       {
         "date": "2026-02-04",
-        "amount": 285749.0,
         "values": [
           null,
-          43600.0,
-          242149.0,
+          null,
+          242149,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 242149
       },
       {
         "date": "2026-02-05",
-        "amount": 168000.0,
         "values": [
           null,
           null,
           null,
-          168000.0,
+          168000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 168000
       },
       {
         "date": "2026-02-09",
-        "amount": 20000.0,
         "values": [
           null,
-          20000.0,
+          20000,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 20000
       },
       {
         "date": "2026-02-10",
-        "amount": 198896.0,
         "values": [
-          198896.0,
+          198896,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 198896
       },
       {
         "date": "2026-02-11",
-        "amount": 278300.0,
         "values": [
           null,
-          278300.0,
+          278300,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 278300
       },
       {
         "date": "2026-02-12",
-        "amount": 4234016.0,
         "values": [
-          3819879.0,
+          3819879,
           null,
-          414137.0,
+          414136.89,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 4234015.89
       },
       {
         "date": "2026-02-16",
-        "amount": 350000.0,
         "values": [
           null,
-          350000.0,
+          350000,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 350000
       },
       {
         "date": "2026-02-17",
-        "amount": 35740.0,
         "values": [
-          35740.0,
+          35740,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 35740
       },
       {
         "date": "2026-02-18",
-        "amount": 922553.44,
         "values": [
           null,
           null,
-          922553.44,
+          922552.44,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 922552.44
       },
       {
         "date": "2026-02-19",
-        "amount": 5589628.0,
         "values": [
-          5589628.0,
+          5589628,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 5589628
       },
       {
         "date": "2026-02-20",
-        "amount": 91130.0,
         "values": [
-          91130.0,
+          91130,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 91130
+      },
+      {
+        "date": "2026-02-24",
+        "values": [
+          null,
+          183825,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "amount": 183825
       },
       {
         "date": "2026-02-25",
-        "amount": 185717.99,
         "values": [
           185717.99,
           null,
@@ -11083,1052 +11356,1147 @@
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 185717.99
       },
       {
         "date": "2026-02-26",
-        "amount": 10440.0,
         "values": [
           null,
-          10440.0,
+          10440,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 10440
       },
       {
         "date": "2026-02-27",
-        "amount": 103630.0,
         "values": [
-          103630.0,
+          103630,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 103630
       },
       {
         "date": "2026-03-04",
-        "amount": 165390.0,
         "values": [
           null,
           null,
-          165390.0,
+          165390,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 165390
       },
       {
         "date": "2026-03-05",
-        "amount": 26320.0,
         "values": [
-          23300.0,
-          3020.0,
+          23300,
+          3020,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 26320
       },
       {
         "date": "2026-03-06",
-        "amount": 26100.0,
         "values": [
           null,
           null,
           null,
-          26100.0,
+          26100,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 26100
       },
       {
         "date": "2026-03-11",
-        "amount": 607951.0,
         "values": [
-          607951.0,
+          607951.9,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 607951.9
       },
       {
         "date": "2026-03-12",
-        "amount": 20300.0,
         "values": [
-          20300.0,
+          20300,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 20300
       },
       {
         "date": "2026-03-16",
-        "amount": 331161.6,
         "values": [
           null,
           90623.6,
-          63138.0,
-          177400.0,
+          63138,
+          177400,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 331161.6
       },
       {
         "date": "2026-03-17",
-        "amount": 1804722.0,
         "values": [
-          763730.0,
-          1000000.0,
+          763730,
+          1000000,
           null,
-          40992.0,
+          40992,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1804722
       },
       {
         "date": "2026-03-18",
-        "amount": 38598.0,
         "values": [
           null,
           null,
-          38598.0,
+          38598,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 38598
       },
       {
         "date": "2026-03-19",
-        "amount": 127799.0,
         "values": [
-          127799.0,
+          127799,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 127799
       },
       {
         "date": "2026-03-23",
-        "amount": 58900.0,
         "values": [
           null,
-          58900.0,
+          58900,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 58900
       },
       {
         "date": "2026-03-24",
-        "amount": 645300.0,
         "values": [
-          145300.0,
-          500000.0,
+          145300,
+          500000,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 645300
       },
       {
         "date": "2026-03-25",
-        "amount": 399030.0,
         "values": [
-          399030.0,
+          399030,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 399030
       },
       {
         "date": "2026-03-26",
-        "amount": 28780.0,
         "values": [
-          28780.0,
+          null,
+          28780,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 28780
       },
       {
         "date": "2026-03-27",
-        "amount": 2271335.5,
         "values": [
-          353122.0,
+          353122,
           1918213.5,
           null,
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 2271335.5
       },
       {
         "date": "2026-03-30",
-        "amount": 295245.0,
         "values": [
           null,
           null,
-          295245.0,
+          295245,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 295245
       },
       {
         "date": "2026-04-01",
-        "amount": 87432.0,
         "values": [
-          49452.0,
-          10000.0,
+          49452,
+          10000,
           null,
-          27980.0,
+          27980,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 87432
       },
       {
         "date": "2026-04-02",
-        "amount": 495039.0,
         "values": [
           null,
           null,
-          495039.0,
+          495039,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 495039
       },
       {
         "date": "2026-04-03",
-        "amount": 996140.0,
         "values": [
-          996140.0,
+          996140,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 996140
+      },
+      {
+        "date": "2026-04-04",
+        "values": [
+          null,
+          43600,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "amount": 43600
       },
       {
         "date": "2026-04-06",
-        "amount": 105000.0,
         "values": [
           null,
           null,
           null,
-          105000.0,
+          105000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 105000
       },
       {
         "date": "2026-04-07",
-        "amount": 874306.0,
         "values": [
-          874306.0,
+          874306,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 874306
       },
       {
         "date": "2026-04-08",
-        "amount": 666520.57,
         "values": [
           null,
-          278300.0,
+          278300,
           388220.57,
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 666520.57
       },
       {
         "date": "2026-04-09",
-        "amount": 858654.0,
         "values": [
-          858654.0,
+          858654,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 858654
       },
       {
         "date": "2026-04-10",
-        "amount": 4214628.0,
         "values": [
-          4017810.0,
+          4017810,
           null,
-          196818.0,
+          196818,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 4214628
       },
       {
         "date": "2026-04-13",
-        "amount": 52440.0,
         "values": [
           null,
-          52440.0,
+          52440,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 52440
       },
       {
         "date": "2026-04-14",
-        "amount": 665260.0,
         "values": [
-          34230.0,
-          631030.0,
+          34230,
+          631030,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 665260
       },
       {
         "date": "2026-04-15",
-        "amount": 2153975.0,
         "values": [
-          1135410.0,
-          1018565.0,
+          1135409.95,
+          1018565,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 2153974.95
       },
       {
         "date": "2026-04-16",
-        "amount": 4570100.0,
         "values": [
           null,
-          4570100.0,
+          4570100.25,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 4570100.25
       },
       {
         "date": "2026-04-17",
-        "amount": 220500.0,
         "values": [
           null,
           null,
           null,
-          220500.0,
+          220500,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 220500
       },
       {
         "date": "2026-04-21",
-        "amount": 22176.0,
         "values": [
           null,
-          22176.0,
+          22176,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 22176
       },
       {
         "date": "2026-04-22",
-        "amount": 1378562.0,
         "values": [
-          1178562.0,
-          200000.0,
+          1178561.5,
+          200000,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1378561.5
       },
       {
         "date": "2026-04-23",
-        "amount": 671390.0,
         "values": [
-          403600.0,
+          403600,
           null,
-          267790.0,
+          267790.2,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 671390.2
       },
       {
         "date": "2026-04-24",
-        "amount": 253815.0,
         "values": [
           null,
-          183825.0,
-          69990.0,
+          null,
+          69990,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 69990
       },
       {
         "date": "2026-04-27",
-        "amount": 11900.0,
         "values": [
           null,
           null,
           null,
-          11900.0,
+          11900,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 11900
       },
       {
         "date": "2026-04-28",
-        "amount": 73000.0,
         "values": [
           null,
-          73000.0,
+          73000,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 73000
       },
       {
         "date": "2026-04-29",
-        "amount": 341256.0,
         "values": [
           null,
-          341256.0,
+          341255.1,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 341255.1
       },
       {
         "date": "2026-04-30",
-        "amount": 311381.0,
         "values": [
-          269801.0,
-          41580.0,
+          269801,
+          41580,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 311381
       },
       {
         "date": "2026-05-04",
-        "amount": 25838.0,
         "values": [
-          25838.0,
+          25838,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 25838
       },
       {
         "date": "2026-05-05",
-        "amount": 1157870.0,
         "values": [
-          1007870.0,
-          150000.0,
+          1007870,
+          150000,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1157870
       },
       {
         "date": "2026-05-06",
-        "amount": 1572065.5,
         "values": [
           847262.5,
           null,
-          724803.0,
+          724803,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1572065.5
       },
       {
         "date": "2026-05-07",
-        "amount": 239232.0,
         "values": [
-          239232.0,
+          239232,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 239232
       },
       {
         "date": "2026-05-08",
-        "amount": 3520720.0,
         "values": [
-          3520720.0,
+          3520720,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 3520720
       },
       {
         "date": "2026-05-12",
-        "amount": 1718105.0,
         "values": [
           null,
-          1718105.0,
+          1718105,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1718105
       },
       {
         "date": "2026-05-13",
-        "amount": 294000.0,
         "values": [
-          266000.0,
+          266000,
           null,
           null,
-          28000.0,
+          28000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 294000
       },
       {
         "date": "2026-05-14",
-        "amount": 291684.0,
         "values": [
-          168000.0,
-          123684.0,
+          168000,
+          123684,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 291684
       },
       {
         "date": "2026-05-15",
-        "amount": 73308.0,
         "values": [
-          73308.0,
+          73308,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 73308
       },
       {
         "date": "2026-05-18",
-        "amount": 1401718.0,
         "values": [
-          641150.0,
+          641150,
           null,
-          575252.0,
+          575252,
           null,
-          185316.0,
+          185316.5,
+          null,
           null,
           null
-        ]
+        ],
+        "amount": 1401718.5
       },
       {
         "date": "2026-05-19",
-        "amount": 518650.0,
         "values": [
           null,
-          518650.0,
+          518650.2,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 518650.2
       },
       {
         "date": "2026-05-20",
-        "amount": 718961.0,
         "values": [
-          718961.0,
+          718961,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 718961
       },
       {
         "date": "2026-05-21",
-        "amount": 439539.0,
         "values": [
-          395539.0,
+          395539,
           null,
           null,
-          44000.0,
+          44000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 439539
       },
       {
         "date": "2026-05-22",
-        "amount": 20300.0,
         "values": [
           null,
           null,
-          2400.0,
-          17900.0,
+          2400,
+          17900,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 20300
       },
       {
         "date": "2026-05-25",
-        "amount": 363112.0,
         "values": [
           null,
           null,
           null,
-          363112.0,
+          363112.5,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 363112.5
       },
       {
         "date": "2026-05-26",
-        "amount": 73500.0,
         "values": [
           null,
           null,
           null,
-          73500.0,
+          73500,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 73500
       },
       {
         "date": "2026-05-27",
-        "amount": 509324.0,
         "values": [
-          159824.0,
+          159824,
           null,
           null,
-          349500.0,
+          349500,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 509324
       },
       {
         "date": "2026-05-28",
-        "amount": 13400.0,
         "values": [
           null,
           null,
           null,
-          13400.0,
+          13400,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 13400
       },
       {
         "date": "2026-05-29",
-        "amount": 329891.9,
         "values": [
-          191516.0,
+          191516,
           138375.9,
           null,
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 329891.9
       },
       {
         "date": "2026-06-03",
-        "amount": 832686.0,
         "values": [
-          603218.0,
+          603218,
           null,
-          117468.0,
-          112000.0,
+          117468,
+          112000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 832686
       },
       {
         "date": "2026-06-04",
-        "amount": 1101894.0,
         "values": [
-          1017894.0,
+          null,
+          867893.35,
+          null,
+          84000,
           null,
           null,
-          84000.0,
           null,
-          null,
-          null
-        ]
+          150000
+        ],
+        "amount": 1101893.35
       },
       {
         "date": "2026-06-05",
-        "amount": 1203146.0,
         "values": [
-          950871.0,
+          950871,
           null,
-          189375.0,
-          53000.0,
+          189375,
+          53000,
           null,
-          9900.0,
+          9900,
+          null,
           null
-        ]
+        ],
+        "amount": 1203146
       },
       {
         "date": "2026-06-08",
-        "amount": 3100490.0,
         "values": [
-          2968010.0,
-          100000.0,
+          2968009.9,
           null,
           null,
           null,
-          32480.0,
-          null
-        ]
+          null,
+          32480,
+          null,
+          100000
+        ],
+        "amount": 3100489.9
       },
       {
         "date": "2026-06-09",
-        "amount": 56840.0,
         "values": [
           null,
-          19240.0,
+          19240,
           null,
-          37600.0,
+          37600,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 56840
       },
       {
         "date": "2026-06-10",
-        "amount": 302540.0,
         "values": [
-          18490.0,
+          18490,
           null,
           null,
-          284050.0,
+          284050,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 302540
       },
       {
         "date": "2026-06-11",
-        "amount": 344130.0,
         "values": [
-          240180.0,
+          240180,
           null,
           null,
-          103950.0,
+          103950,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 344130
       },
       {
         "date": "2026-06-15",
-        "amount": 96000.0,
         "values": [
           null,
           null,
           null,
-          96000.0,
+          96000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 96000
       },
       {
         "date": "2026-06-17",
-        "amount": 42926.0,
         "values": [
-          42926.0,
+          42926,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 42926
       },
       {
         "date": "2026-06-18",
-        "amount": 636455.0,
         "values": [
-          636455.0,
+          636455,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 636455
       },
       {
         "date": "2026-06-19",
-        "amount": 1444908.0,
         "values": [
-          1382108.0,
+          1382108,
           null,
           null,
           null,
           null,
-          62800.0,
+          62800,
+          null,
           null
-        ]
+        ],
+        "amount": 1444908
       },
       {
         "date": "2026-06-22",
-        "amount": 634500.0,
         "values": [
           null,
-          634500.0,
+          634500,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 634500
       },
       {
         "date": "2026-06-23",
-        "amount": 240680.0,
         "values": [
-          240680.0,
+          240680,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 240680
       },
       {
         "date": "2026-06-24",
-        "amount": 902222.0,
         "values": [
           null,
-          847772.0,
+          847772,
           null,
           null,
           null,
-          54450.0,
+          54450,
+          null,
           null
-        ]
+        ],
+        "amount": 902222
       },
       {
         "date": "2026-06-25",
-        "amount": 3255292.0,
         "values": [
-          3255292.0,
+          3255292,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 3255292
       },
       {
         "date": "2026-06-29",
-        "amount": 550214.0,
         "values": [
-          500000.0,
-          50214.0,
+          500000,
+          50214,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 550214
       },
       {
         "date": "2026-06-30",
-        "amount": 904200.0,
         "values": [
-          904200.0,
+          904200,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 904200
       },
       {
         "date": "2026-07-01",
-        "amount": 117140.0,
         "values": [
-          110000.0,
+          110000,
           null,
           null,
-          7140.0,
+          7140,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 117140
       },
       {
         "date": "2026-07-02",
-        "amount": 970290.0,
         "values": [
-          900990.0,
+          900990,
           null,
           null,
-          69300.0,
+          69300,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 970290
       },
       {
         "date": "2026-07-06",
-        "amount": 1050000.0,
         "values": [
-          1050000.0,
+          1050000,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1050000
       },
       {
         "date": "2026-07-07",
-        "amount": 1343397.0,
         "values": [
-          676600.0,
-          29797.0,
+          676600,
+          29797,
           null,
-          637000.0,
+          637000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1343397
       },
       {
         "date": "2026-07-08",
-        "amount": 99000.0,
         "values": [
-          99000.0,
+          99000,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 99000
       },
       {
         "date": "2026-07-09",
-        "amount": 1234677.5,
         "values": [
           895467.5,
-          3210.0,
+          3210,
           null,
-          336000.0,
+          336000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1234677.5
       },
       {
         "date": "2026-07-10",
-        "amount": 400979.4,
         "values": [
           400979.4,
           null,
@@ -12136,298 +12504,321 @@
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 400979.4
       },
       {
         "date": "2026-07-13",
-        "amount": 538765.0,
         "values": [
-          45200.0,
-          493565.0,
+          45200,
+          493565,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 538765
       },
       {
         "date": "2026-07-14",
-        "amount": 63035.0,
         "values": [
-          63035.0,
+          63035,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 63035
       },
       {
         "date": "2026-07-15",
-        "amount": 300240.0,
         "values": [
-          300240.0,
+          300240,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 300240
       },
       {
         "date": "2026-07-20",
-        "amount": 341536.87,
         "values": [
-          11682.0,
           null,
+          11682,
           null,
           null,
           329854.87,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 341536.87
       },
       {
         "date": "2026-07-21",
-        "amount": 2586946.8,
         "values": [
-          2408420.0,
+          2408420,
           null,
           178526.8,
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 2586946.8
       },
       {
         "date": "2026-07-23",
-        "amount": 225180.0,
         "values": [
-          225180.0,
+          225180,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 225180
       },
       {
         "date": "2026-07-24",
-        "amount": 403890.0,
         "values": [
-          403890.0,
+          403890,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 403890
       },
       {
         "date": "2026-07-27",
-        "amount": 1130317.0,
         "values": [
-          297340.0,
-          796760.0,
-          36217.0,
+          297340,
+          796760,
+          36217,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1130317
       },
       {
         "date": "2026-07-28",
-        "amount": 44550.0,
         "values": [
           null,
           null,
           null,
-          44550.0,
+          44550,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 44550
       },
       {
         "date": "2026-07-29",
-        "amount": 281990.0,
         "values": [
           null,
           null,
           null,
-          281990.0,
+          281990,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 281990
       },
       {
         "date": "2026-07-30",
-        "amount": 1001092.52,
         "values": [
-          900000.0,
+          900000,
           null,
           null,
           null,
           31092.52,
-          70000.0,
+          70000,
+          null,
           null
-        ]
+        ],
+        "amount": 1001092.52
       },
       {
         "date": "2026-07-31",
-        "amount": 1339540.0,
         "values": [
-          1339540.0,
+          1339540,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1339540
       },
       {
         "date": "2026-08-03",
-        "amount": 71100.0,
         "values": [
           null,
-          71100.0,
+          71100,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 71100
       },
       {
         "date": "2026-08-04",
-        "amount": 708163.1,
         "values": [
           651463.1,
           null,
           null,
-          56700.0,
+          56700,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 708163.1
       },
       {
         "date": "2026-08-05",
-        "amount": 2119239.0,
         "values": [
           null,
-          2070639.0,
+          2070639,
           null,
-          48600.0,
+          48600,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 2119239
       },
       {
         "date": "2026-08-06",
-        "amount": 2510995.0,
         "values": [
-          2510995.0,
+          2510995,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 2510995
       },
       {
         "date": "2026-08-10",
-        "amount": 358395.47,
         "values": [
-          76800.0,
+          76800,
           null,
           null,
           null,
           281595.47,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 358395.47
       },
       {
         "date": "2026-08-11",
-        "amount": 1247485.0,
         "values": [
-          643190.0,
-          22100.0,
-          582195.0,
+          643190,
+          22100,
+          582195,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1247485
       },
       {
         "date": "2026-08-12",
-        "amount": 14070979.5,
         "values": [
-          46880.0,
+          46880,
           116099.5,
           null,
           null,
           null,
           null,
-          13908000.0
-        ]
+          null,
+          null
+        ],
+        "amount": 162979.5
       },
       {
         "date": "2026-08-13",
-        "amount": 10494560.0,
         "values": [
-          63560.0,
+          63560,
           null,
-          null,
-          null,
-          null,
-          null,
-          10431000.0
-        ]
-      },
-      {
-        "date": "2026-08-14",
-        "amount": 274450.0,
-        "values": [
-          274450.0,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 63560
       },
       {
-        "date": "2026-08-15",
-        "amount": 161112.37,
+        "date": "2026-08-14",
         "values": [
-          144244.0,
+          274450,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "amount": 274450
+      },
+      {
+        "date": "2026-08-17",
+        "values": [
+          144244,
           16868.37,
           null,
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 161112.37
       },
       {
-        "date": "2026-08-16",
-        "amount": 1526469.23,
+        "date": "2026-08-18",
         "values": [
           1390098.1,
           null,
@@ -12435,233 +12826,251 @@
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 1526469.23
       },
       {
         "date": "2026-08-20",
-        "amount": 39000.0,
         "values": [
           null,
           null,
           null,
-          39000.0,
+          39000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 39000
       },
       {
         "date": "2026-08-21",
-        "amount": 425070.01,
         "values": [
-          225180.0,
+          225180,
           159390.01,
           null,
-          40500.0,
+          40500,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 425070.01
       },
       {
         "date": "2026-08-24",
-        "amount": 407800.0,
         "values": [
-          407800.0,
+          407800,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 407800
       },
       {
         "date": "2026-08-25",
-        "amount": 3968289.0,
         "values": [
-          3968289.0,
+          3968289,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 3968289
       },
       {
         "date": "2026-08-26",
-        "amount": 832028.0,
         "values": [
-          832028.0,
+          832028,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 832028
       },
       {
         "date": "2026-08-27",
-        "amount": 490210.0,
         "values": [
-          451210.0,
+          451210,
           null,
           null,
-          39000.0,
+          39000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 490210
       },
       {
         "date": "2026-08-28",
-        "amount": 505600.0,
         "values": [
-          505600.0,
+          505600,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 505600
       },
       {
         "date": "2026-08-31",
-        "amount": 1409763.72,
         "values": [
-          1327300.0,
+          1327300,
           null,
           null,
           null,
           82463.72,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 1409763.72
       },
       {
         "date": "2026-09-01",
-        "amount": 351340.0,
         "values": [
-          312340.0,
+          312340,
           null,
           null,
-          39000.0,
+          39000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 351340
       },
       {
         "date": "2026-09-02",
-        "amount": 124936.0,
         "values": [
-          124936.0,
+          124936,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 124936
       },
       {
         "date": "2026-09-03",
-        "amount": 82960.0,
         "values": [
-          82960.0,
+          82960,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 82960
       },
       {
         "date": "2026-09-04",
-        "amount": 50645.41,
         "values": [
-          7500.0,
+          7500,
           43145.41,
           null,
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 50645.41
       },
       {
         "date": "2026-09-07",
-        "amount": 1735805.0,
         "values": [
-          1665605.0,
+          1665605,
           null,
           null,
-          70200.0,
+          70200,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1735805
       },
       {
         "date": "2026-09-08",
-        "amount": 49120.0,
         "values": [
-          25800.0,
-          23320.0,
+          25800,
+          23320,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 49120
       },
       {
         "date": "2026-09-10",
-        "amount": 628276.0,
         "values": [
-          628276.0,
+          628276,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 628276
       },
       {
         "date": "2026-09-11",
-        "amount": 701419.06,
         "values": [
-          632544.0,
+          632544,
           null,
           null,
           null,
           68875.06,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 701419.06
       },
       {
         "date": "2026-09-14",
-        "amount": 931260.0,
         "values": [
-          931260.0,
+          931260,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 931260
       },
       {
         "date": "2026-09-15",
-        "amount": 3186174.25,
         "values": [
           null,
           3186174.25,
@@ -12669,64 +13078,69 @@
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 3186174.25
       },
       {
         "date": "2026-09-17",
-        "amount": 441950.0,
         "values": [
-          105950.0,
+          105950,
           null,
           null,
-          336000.0,
+          336000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 441950
       },
       {
         "date": "2026-09-18",
-        "amount": 259664.0,
         "values": [
-          162240.0,
-          17424.0,
+          162240,
+          17424,
           null,
-          80000.0,
+          80000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 259664
       },
       {
         "date": "2026-09-21",
-        "amount": 373090.0,
         "values": [
-          373090.0,
+          373090,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 373090
       },
       {
         "date": "2026-09-22",
-        "amount": 396930.0,
         "values": [
-          396930.0,
+          396930,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 396930
       },
       {
         "date": "2026-09-23",
-        "amount": 135830.17,
         "values": [
           null,
           135830.17,
@@ -12734,515 +13148,570 @@
           null,
           null,
           null,
+          null,
           null
-        ]
+        ],
+        "amount": 135830.17
       },
       {
         "date": "2026-09-24",
-        "amount": 106600.0,
         "values": [
-          106600.0,
+          106600,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 106600
       },
       {
         "date": "2026-09-25",
-        "amount": 910800.0,
         "values": [
-          910800.0,
+          910800,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 910800
       },
       {
         "date": "2026-09-28",
-        "amount": 638300.0,
         "values": [
-          638300.0,
+          638300,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 638300
       },
       {
         "date": "2026-09-29",
-        "amount": 200000.0,
         "values": [
-          200000.0,
+          200000,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 200000
       },
       {
         "date": "2026-09-30",
-        "amount": 1053776.0,
         "values": [
-          733000.0,
-          15220.0,
+          733000,
+          15220,
           null,
           null,
-          305556.0,
+          305556,
+          null,
           null,
           null
-        ]
+        ],
+        "amount": 1053776
       },
       {
         "date": "2026-10-02",
-        "amount": 36400.0,
         "values": [
-          36400.0,
+          36400,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 36400
       },
       {
         "date": "2026-10-05",
-        "amount": 165005.0,
         "values": [
-          165005.0,
+          165005,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 165005
       },
       {
         "date": "2026-10-06",
-        "amount": 499862.5,
         "values": [
           275762.5,
           null,
           null,
-          224100.0,
+          224100,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 499862.5
       },
       {
         "date": "2026-10-07",
-        "amount": 364500.0,
         "values": [
           null,
           null,
           null,
-          364500.0,
+          364500,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 364500
       },
       {
         "date": "2026-10-09",
-        "amount": 1430940.0,
         "values": [
-          1430940.0,
+          1430940,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1430940
       },
       {
         "date": "2026-10-12",
-        "amount": 547500.0,
         "values": [
-          511900.0,
-          35600.0,
+          511900,
+          35600,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 547500
       },
       {
         "date": "2026-10-13",
-        "amount": 1000.0,
         "values": [
           null,
-          1000.0,
+          1000,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1000
       },
       {
         "date": "2026-10-14",
-        "amount": 187404.0,
         "values": [
-          187404.0,
+          187404,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 187404
       },
       {
         "date": "2026-10-15",
-        "amount": 734805.0,
         "values": [
-          734805.0,
+          734805,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 734805
       },
       {
         "date": "2026-10-16",
-        "amount": 307000.0,
         "values": [
-          307000.0,
+          307000,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 307000
       },
       {
         "date": "2026-10-20",
-        "amount": 140589.0,
         "values": [
-          140589.0,
+          140589,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 140589
       },
       {
         "date": "2026-10-21",
-        "amount": 1607000.0,
         "values": [
-          1607000.0,
+          1607000,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1607000
       },
       {
         "date": "2026-10-22",
-        "amount": 57580.0,
         "values": [
-          57580.0,
+          57580,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 57580
       },
       {
         "date": "2026-10-23",
-        "amount": 29000.0,
         "values": [
           null,
           null,
           null,
-          29000.0,
+          29000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 29000
       },
       {
         "date": "2026-10-26",
-        "amount": 641612.0,
         "values": [
-          641612.0,
+          641612,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
-      },
-      {
-        "date": "2026-10-29",
-        "amount": 6954000.0,
-        "values": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          6954000.0
-        ]
+        ],
+        "amount": 641612
       },
       {
         "date": "2026-10-30",
-        "amount": 808160.0,
         "values": [
-          808160.0,
+          409600,
           null,
           null,
+          398560,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 808160
       },
       {
         "date": "2026-11-03",
-        "amount": 1059900.0,
         "values": [
-          972300.0,
-          87600.0,
+          972300,
+          87600,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1059900
       },
       {
         "date": "2026-11-05",
-        "amount": 629169.0,
         "values": [
-          629169.0,
+          629169,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 629169
       },
       {
         "date": "2026-11-06",
-        "amount": 333712.0,
         "values": [
-          333712.0,
+          333712,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 333712
       },
       {
         "date": "2026-11-09",
-        "amount": 10990.0,
         "values": [
           null,
           null,
           null,
           null,
           null,
-          10990.0,
+          10990,
+          null,
           null
-        ]
+        ],
+        "amount": 10990
       },
       {
         "date": "2026-11-11",
-        "amount": 363820.0,
         "values": [
-          363820.0,
+          363820,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 363820
       },
       {
         "date": "2026-11-12",
-        "amount": 398162.0,
         "values": [
-          389362.0,
+          389362,
           null,
           null,
-          8800.0,
+          8800,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 398162
       },
       {
         "date": "2026-11-16",
-        "amount": 1120920.0,
         "values": [
-          952920.0,
+          1147570,
           null,
           null,
-          168000.0,
+          168000,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1315570
       },
       {
         "date": "2026-11-17",
-        "amount": 3594215.0,
         "values": [
-          3594215.0,
+          3594215,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 3594215
       },
       {
         "date": "2026-11-18",
-        "amount": 1083702.5,
         "values": [
           897092.5,
           null,
-          186610.0,
+          186610,
+          null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 1083702.5
       },
       {
         "date": "2026-11-19",
-        "amount": 14400.0,
         "values": [
-          14400.0,
+          14400,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 14400
       },
       {
         "date": "2026-11-20",
-        "amount": 573400.0,
         "values": [
-          573400.0,
+          573400,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 573400
       },
       {
         "date": "2026-11-25",
-        "amount": 633361.0,
         "values": [
-          633361.0,
+          633361,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 633361
       },
       {
         "date": "2026-11-26",
-        "amount": 697440.0,
         "values": [
-          697440.0,
+          697440,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 697440
       },
       {
         "date": "2026-11-27",
-        "amount": 84682.0,
         "values": [
-          84682.0,
+          84682,
+          null,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 84682
       },
       {
         "date": "2026-11-30",
-        "amount": 171267.91,
         "values": [
           151267.91,
-          20000.0,
+          20000,
+          null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 171267.91
       },
       {
         "date": "2026-12-01",
-        "amount": 630484.86,
         "values": [
           591284.86,
           null,
           null,
-          39200.0,
+          39200,
+          null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 630484.86
       },
       {
         "date": "2026-12-03",
-        "amount": 405026.0,
         "values": [
-          405026.0,
+          785378,
+          3000,
           null,
           null,
           null,
           null,
           null,
           null
-        ]
+        ],
+        "amount": 788378
+      },
+      {
+        "date": "2026-12-07",
+        "values": [
+          null,
+          6625,
+          2400,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "amount": 9025
+      },
+      {
+        "date": "2026-12-08",
+        "values": [
+          4244920,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "amount": 4244920
       }
     ],
     "shipments": [
@@ -15663,17 +16132,49 @@
           null,
           null
         ]
+      },
+      {
+        "date": "2026-12-04",
+        "amount": 225450.0,
+        "values": [
+          225450.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "amount": 134000.0,
+        "values": [
+          134000.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "amount": 601810.0,
+        "values": [
+          439600.0,
+          null,
+          162210.0,
+          null,
+          null,
+          null,
+          null
+        ]
       }
     ]
   },
   "reconciliation": [
-    {
-      "month": "2026-05",
-      "metric": "payments",
-      "monthly": 13281218.9,
-      "daily": 13281218.4,
-      "difference": 0.5
-    },
     {
       "month": "2026-06",
       "metric": "shipments",

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-test.use({ baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:5173/ecobox-dashboard/" });
+
 test("week click synchronizes daily direction breakdown", async ({ page }) => {
   await page.goto("");
   await page.getByRole("navigation", { name: "Разделы дашборда" }).getByRole("button", { name: "Новые заявки" }).click();
@@ -13,7 +13,7 @@ test("week click synchronizes daily direction breakdown", async ({ page }) => {
   await expect(page.locator(".lead-day").last()).toContainText("02.12.2026");
   const comparison = page.getByRole("region", { name: "Сравнение заявок по направлениям" });
   await expect(comparison.locator(".lead-direction-card")).toHaveCount(7);
-  await expect(page.getByText("Входящие: 42 · Исходящие: 36", {exact:true})).toBeVisible();
+  await expect(page.getByText("Входящие: 43 · Исходящие: 37", {exact:true})).toBeVisible();
   await page.setViewportSize({ width: 320, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

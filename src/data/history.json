@@ -278,13 +278,13 @@
           "month": 10,
           "requests": null,
           "pipeline": null,
-          "amount": null
+          "amount": 6505597.5
         },
         {
           "month": 11,
           "requests": null,
           "pipeline": null,
-          "amount": null
+          "amount": 10481791.41
         },
         {
           "month": 12,
@@ -295,7 +295,7 @@
       ]
     }
   ],
-  "completedMonths": 9,
+  "completedMonths": 11,
   "supplementAsOf": "2026-10-15",
   "registersActivityCompletedMonths": 8,
   "registersSeptemberGeneral": {

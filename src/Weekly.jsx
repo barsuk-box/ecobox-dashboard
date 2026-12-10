@@ -30,6 +30,7 @@ export default function Weekly({ data }) {
   const options = weeks(data),
     [start, setStart] = useState(options.includes(latestCompleteWeek(data.snapshot)) ? latestCompleteWeek(data.snapshot) : options[0]);
   const latestProduction = productionRows.filter(row => row.id <= data.snapshot).at(-1);
+  const latestOutput = output.periods.filter(p => p.reportedAt <= data.snapshot).at(-1);
   const metrics = [
     ["payments", "Поступления"],
     ["shipments", "Отгрузки без блинов"],
@@ -92,6 +93,7 @@ export default function Weekly({ data }) {
               {m.breakdown && <div className="deal-channels">
                 <div><span>Входящие обращения</span><b>{number(m.breakdown.incoming)}</b></div>
                 <div><span>Исходящие обращения</span><b>{number(m.breakdown.outgoing)}</b></div>
+                {m.breakdown.unclassified > 0 && <div><span>Без разбивки по каналу</span><b>{m.breakdown.unclassified}</b></div>}
               </div>}
               <div className="weekly-change">
                 <Delta value={m.delta} count={key === "leads"} />
@@ -145,17 +147,17 @@ export default function Weekly({ data }) {
       </section>
       <section className="panel" aria-label="Загрузка производств">
         <h2>Загрузка производств</h2>
-        <p className="weekly-muted">На {date(production.snapshot)}</p>
+        <p className="weekly-muted">Загрузка площадок на {date(production.snapshot)} · общий остаток на {date(latestProduction.id)}</p>
         <ProductionTrend data={data} />
         <div className="weekly-directions">
           <article>
             <h3>Готовая продукция — выпущено на склад</h3>
             <strong>
               {money(
-                outputMetric(output.periods, start, data.snapshot).current,
+                latestOutput?.amount,
               )}
             </strong>
-            <p>{period(outputMetric(output.periods, start, data.snapshot).start, shift(start, 6))}</p>
+            <p>{latestOutput && period(latestOutput.start, latestOutput.end)}</p>
             <small>
               Выпуск за период. Не относится к незавершённому производству и не
               равен остатку склада.

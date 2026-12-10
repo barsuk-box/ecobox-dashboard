@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { money, integer } from "./metrics.js";
+import TrendChart from "./TrendChart.jsx";
+import { reportingWeekStart, shift } from "./calendar.js";
 import report from "./data/weighted-pipeline.json";
 import "./weighted-pipeline.css";
 
@@ -40,7 +42,7 @@ function Categories({ categories, date = "25 ноября" }) {
         <b>{row.name}</b><span>Сделки: {row.count} · вес {integer(row.weight * 100)}%</span>
         <small>Номинал на {date} · {money(row.nominal)}</small>
         {row.previous != null && <small>На 19 ноября · {money(row.previous)}</small>}
-        <strong>{money(row.nominal * row.weight)}</strong><small>Взвешенная сумма</small>
+        <strong>{money(row.weighted ?? row.nominal * row.weight)}</strong><small>Взвешенная сумма</small>
       </div>)}
     </div>
   );
@@ -48,7 +50,7 @@ function Categories({ categories, date = "25 ноября" }) {
 
 export function DecemberPipeline() {
   const categories = report.decemberCategories;
-  const forecast = report.decemberFact + categories.reduce((sum, row) => sum + row.nominal * row.weight, 0);
+  const forecast = report.decemberFact + report.futureReceipts + categories.reduce((sum, row) => sum + row.weighted, 0);
   return <div className="weighted">
     <div className="weighted-grid">
       <div><span>Поступило по сводке ОП</span><strong>{money(report.decemberFact)}</strong></div>
@@ -56,7 +58,14 @@ export function DecemberPipeline() {
       <div><span>План декабря</span><strong>{money(report.decemberPlan)}</strong></div>
       <div><span>До плана</span><strong>{money(report.decemberPlan - forecast)}</strong></div>
     </div>
+    <h3>Прогноз декабря по отчётным неделям</h3>
+    <TrendChart label="Прогноз по неделям" series={[{key:"forecast",label:"Прогноз с учётом факта",color:"#528bff"}]} rows={report.weeklyForecasts.map(({date,forecast}) => {
+      const start = reportingWeekStart(date);
+      const display = value => value.split("-").reverse().slice(0,2).join(".");
+      return {id:start, short:display(start), label:display(start)+" — "+display(shift(start,6))+(shift(start,6) > report.weeklyForecasts.at(-1).date ? " · текущая неделя" : "")+" · срез "+display(date), forecast};
+    })} />
+    <p>В прогноз входят будущие заявки на {money(report.futureReceipts)}. Взвешенные суммы взяты из сводки отдела продаж.</p>
     <h3>Категории прогноза декабря</h3>
-    <Categories categories={categories} date="3 декабря" />
+    <Categories categories={categories} date="10 декабря" />
   </div>;
 }

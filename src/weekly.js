@@ -46,7 +46,8 @@ export function weeklyMetric(data, start, metric, group = "all") {
   const value = (from, through) => {
     if (through < from) return null;
     const manual = breakdownFor(from, through);
-    if (manual) return manual.incoming + manual.outgoing;
+    if (manual) return manual.total;
+    if (metric === "leads" && group === "registers" && through === shift(from, 6) && weeklyDeals[from]?.directions["РегОтоп"] != null) return weeklyDeals[from].directions["РегОтоп"];
     const rows = (metric === "leads" ? data.leads : data.daily[metric]).filter(
       (r) => r.date >= from && r.date <= through,
     );

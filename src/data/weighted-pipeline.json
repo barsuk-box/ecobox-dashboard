@@ -28,23 +28,48 @@
   ],
   "decemberCategories": [
     {
+      "name": "С платёжкой",
+      "count": 0,
+      "weight": 1,
+      "nominal": 0,
+      "weighted": 0
+    },
+    {
       "name": "Подтверждённые",
+      "count": 9,
       "weight": 0.8,
-      "count": 6,
-      "nominal": 2486912
+      "nominal": 2608187,
+      "weighted": 2086549.6
     },
     {
       "name": "С риском",
+      "count": 11,
       "weight": 0.5,
-      "count": 20,
-      "nominal": 18949352
+      "nominal": 7290553.9,
+      "weighted": 3645276.95
     },
     {
       "name": "Неподтверждённые",
+      "count": 27,
       "weight": 0.2,
-      "count": 22,
-      "nominal": 21670922.95
+      "nominal": 39886693.55,
+      "weighted": 7070788.71
     }
   ],
-  "decemberFact": 1440536
+  "decemberFact": 5672807,
+  "weeklyForecasts": [
+    {
+      "date": "2026-12-01",
+      "forecast": 15408070.54
+    },
+    {
+      "date": "2026-12-03",
+      "forecast": 17238926.19
+    },
+    {
+      "date": "2026-12-10",
+      "forecast": 19875422.26
+    }
+  ],
+  "futureReceipts": 1400000
 }

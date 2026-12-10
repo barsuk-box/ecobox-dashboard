@@ -48,6 +48,8 @@ import {
 import Assembly from "./Assembly.jsx";
 import Weekly from "./Weekly.jsx";
 import History from "./History.jsx";
+import crmWeeks from "./data/weekly-deals.json" with { type: "json" };
+import { shift } from "./calendar.js";
 import WeightedPipeline, { DecemberPipeline } from "./WeightedPipeline.jsx";
 import PipelineTrend from "./PipelineTrend.jsx";
 
@@ -93,7 +95,6 @@ const tabs = [
   },
   { id: "pipeline", label: "Воронка продаж", short: "Воронка", icon: Filter },
   { id: "weighted", label: "Взвешенный пайплайн", short: "Прогноз", icon: SlidersHorizontal },
-  { id: "money", label: "Денежный поток", short: "Деньги", icon: Wallet },
   {
     id: "history",
     label: "Статистика 2024–2026",
@@ -108,7 +109,6 @@ const titles = {
   overview: ["Пульс бизнеса", "Всё, что важно. В одном пространстве."],
   leads: ["От интереса к заказу", "Динамика входящего спроса по направлениям."],
   pipeline: ["В фокусе — сделки", "Текущий портфель и прогноз поступлений."],
-  money: ["Движение бизнеса", "Поступления и отгрузки в едином ритме."],
 };
 const day = (s) =>
   new Date(s + "T12:00:00").toLocaleDateString("ru-RU", {
@@ -428,17 +428,6 @@ function exportCSV(tab, month, rows) {
       ["Стадия", "Количество", "Сумма, руб."],
       ...data.pipeline.map((r) => [r.stage, r.count, r.amount]),
     ];
-  else if (tab === "money")
-    values = [
-      ["Месяц", "Поступления, руб.", "Отгрузки без блинов, руб."],
-      ...data.monthly
-        .filter(
-          (r) =>
-            (month === "all" || r.month === month) &&
-            (r.payments !== null || r.shipments !== null),
-        )
-        .map((r) => [r.month, r.payments, r.shipments]),
-    ];
   else
     values = [
       ["Дата", "ЦФО", "Количество заявок", "Сумма, руб."],
@@ -506,7 +495,7 @@ function SourceModal({ close }) {
         </span>
         <h2 id="source-title">О данных</h2>
         <p>
-          Срез из таблицы «ЭКОБОКС 2026» от {snapshotLabel}. Это сохранённый
+          Срез отчётов ЭкоБокс от {snapshotLabel}. Это сохранённый
           отчёт, без автоматической связи с 1С или CRM.
         </p>
         <dl>
@@ -528,9 +517,7 @@ function SourceModal({ close }) {
           </dd>
         </dl>
         <p>
-          Деньги в сводке рассчитаны по месячному листу с сохранением ручных
-          значений. Дневные суммы отличаются от сводки на 0,50 ₽ в мае по
-          поступлениям и на −0,50 ₽ в июне по отгрузкам.
+          Поступления суммируются по датированным операциям реестра оплат. Недельные сделки взяты из вкладки «ЭКОБОКС», прогноз — из сводки взвешенного пайплайна. Дневные заявки, суммы заявок, отгрузки и производство взяты из Excel.
         </p>
         <p>
           {data.coverage.moneyCompleteThrough
@@ -565,7 +552,6 @@ export default function App() {
     [category, setCategory] = useState("all"),
     [search, setSearch] = useState(""),
     [sort, setSort] = useState("amount"),
-    [moneyView, setMoneyView] = useState("payments"),
     [notice, setNotice] = useState(""),
     [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -591,10 +577,18 @@ export default function App() {
   const count = reportCount(data, month, scope, stats.count);
   const points = useMemo(() => {
     const grouped = groupLeads(rows, granularity, metric);
+    if (granularity === "week" && metric === "count") {
+      return grouped.map(point => {
+        const fullWeek = month === "all" || (point.key.startsWith(month) && shift(point.key,6).startsWith(month));
+        const crm = fullWeek ? crmWeeks[point.key] : null;
+        const value = scope === "all" ? crm?.total : scope === "Реготоп" ? crm?.directions["РегОтоп"] : null;
+        return {...point, value: value ?? point.value};
+      });
+    }
     return granularity === "month" && metric === "count"
       ? grouped.map(p => ({ ...p, value: reportCount(data, p.key, scope, p.value) }))
       : grouped;
-  }, [rows, granularity, metric, scope]);
+  }, [rows, granularity, metric, scope, month]);
   const months = data.monthly.filter(
     (m) => m.payments !== null || m.shipments !== null,
   );
@@ -750,7 +744,7 @@ export default function App() {
           </section>
           {tab === "weighted" ? (
             <>
-              <Panel title="Взвешенный пайплайн декабря" sub="Прогноз ОП на 3 декабря 2026 · продуктовый состав не указан" className="detail-panel">
+              <Panel title="Взвешенный пайплайн декабря" sub="Прогноз ОП на 10 декабря 2026 · продуктовый состав не указан" className="detail-panel">
                 <DecemberPipeline />
               </Panel>
               <details className="panel"><summary>Ноябрь · архив прогноза</summary>
@@ -887,7 +881,7 @@ export default function App() {
                       index={1}
                       label="Поступления"
                       value={compact(ms.payments)}
-                      sub="По месячной сводке"
+                      sub="По реестру поступлений"
                       icon={Wallet}
                       color={colors[1]}
                     />
@@ -915,7 +909,7 @@ export default function App() {
                 <div className="chart-layout">
                   <Panel
                     title="Динамика заявок"
-                    sub="По дням и направлениям — записи Excel. Уточнённый итог ноября — 175 заявок."
+                    sub="Полные недели по всем сделкам с 29 октября — отчёт ЭКОБОКС. Дни, суммы и неполные недели — Excel. Итог ноября — 175 заявок."
                     action={
                       <Segment
                         value={metric}
@@ -991,7 +985,7 @@ export default function App() {
                     action={
                       <button
                         className="text-button"
-                        onClick={() => navigate("money")}
+                        onClick={() => navigate("history")}
                       >
                         Подробнее <ArrowUpRight size={15} />
                       </button>
@@ -1157,112 +1151,6 @@ export default function App() {
                   </Panel>
                 </>
               )}
-              {tab === "money" && (
-                <>
-                  <div className="bottom-layout">
-                    <Panel
-                      title="Поступления и отгрузки"
-                      sub="Месячная сводка с ручными корректировками"
-                    >
-                      <MoneyChart rows={moneyRows} />
-                    </Panel>
-                    <Panel
-                      title="Соотношение операций"
-                      sub="За выбранный период"
-                    >
-                      <div className="balance">
-                        <span>Поступления минус отгрузки</span>
-                        <strong
-                          className={
-                            (ms.payments || 0) - (ms.shipments || 0) < 0
-                              ? "negative"
-                              : "positive"
-                          }
-                        >
-                          {money(
-                            ms.payments == null || ms.shipments == null
-                              ? null
-                              : ms.payments - ms.shipments,
-                          )}
-                        </strong>
-                        <p>
-                          Это разница двух потоков. Она не отражает прибыль,
-                          остаток на счетах или дебиторскую задолженность.
-                        </p>
-                      </div>
-                      <div className="panel-note">
-                        <Info size={17} />
-                        <span>
-                          Последние записи: поступления —{" "}
-                          {day(data.daily.payments.at(-1).date)}, отгрузки —{" "}
-                          {day(data.daily.shipments.at(-1).date)}.
-                        </span>
-                      </div>
-                    </Panel>
-                  </div>
-                  <Panel
-                    title="Детализация по ЦФО"
-                    sub="Выберите показатель и месяц для точного сравнения"
-                    className="detail-panel"
-                    action={
-                      <Segment
-                        value={moneyView}
-                        onChange={setMoneyView}
-                        label="Показатель денежной таблицы"
-                        options={[
-                          ["payments", "Поступления"],
-                          ["shipments", "Отгрузки"],
-                        ]}
-                      />
-                    }
-                  >
-                    <div className="money-table responsive-table">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Направление</th>
-                            {moneyRows.map((m) => (
-                              <th key={m.month}>{monthName(m.month)}</th>
-                            ))}
-                            <th>Итого</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {data.monthly[0].items.map((item, i) => (
-                            <tr key={item.name}>
-                              <td>{names[item.name] || item.name}</td>
-                              {moneyRows.map((m) => (
-                                <td
-                                  key={m.month}
-                                  data-label={monthName(m.month)}
-                                >
-                                  {m.items[i][moneyView] == null
-                                    ? "—"
-                                    : money(m.items[i][moneyView])}
-                                </td>
-                              ))}
-                              <td data-label="Итого">
-                                {money(
-                                  moneyRows.some(
-                                    (m) => m.items[i][moneyView] != null,
-                                  )
-                                    ? sum(
-                                        moneyRows.map(
-                                          (m) => m.items[i][moneyView],
-                                        ),
-                                      )
-                                    : null,
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </Panel>
-                  <DailyMoney month={month} view={moneyView} />
-                </>
-              )}
             </>
           )}
           <footer className="page-footer">
@@ -1295,36 +1183,5 @@ export default function App() {
         {notice}
       </div>
     </div>
-  );
-}
-function DailyMoney({ month, view }) {
-  const [agg, setAgg] = useState("week");
-  const rows = data.daily[view]
-    .filter((r) => month === "all" || r.date.startsWith(month))
-    .map((r) => ({ date: r.date, items: [{ amount: r.amount }] }));
-  const points = groupLeads(rows, agg, "amount");
-  return (
-    <Panel
-      title="Дневная динамика"
-      sub={`${view === "payments" ? "Поступления" : "Отгрузки без блинов"} по дневному листу, без месячных корректировок`}
-      className="detail-panel"
-      action={
-        <Segment
-          value={agg}
-          onChange={setAgg}
-          label="Группировка денежных операций"
-          options={[
-            ["day", "День"],
-            ["week", "Неделя"],
-          ]}
-        />
-      }
-    >
-      <LineChart
-        points={points}
-        granularity={agg}
-        seriesName={view === "payments" ? "Поступления" : "Отгрузки без блинов"}
-      />
-    </Panel>
   );
 }

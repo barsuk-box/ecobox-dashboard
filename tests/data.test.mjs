@@ -91,13 +91,13 @@ test("weekly null differs from recorded zero and percentages have a valid base",
 
 test("source control totals and date coverage", () => {
   const stats = leadStats(leadRows(data));
-  assert.equal(stats.count, 2095);
-  close(stats.amount, 1734033403.71);
+  assert.equal(stats.count, 2144);
+  close(stats.amount, 1876184414.43);
   const money = monthStats(data);
-  close(money.payments, 164720851.78);
-  close(money.shipments, 188930137.17);
-  assert.equal(data.leads.at(-1).date, "2026-12-03");
-  assert.equal(data.snapshot, "2026-12-03");
+  close(money.payments, 138259797.52);
+  close(money.shipments, 189891397.17);
+  assert.equal(data.leads.at(-1).date, "2026-12-09");
+  assert.equal(data.snapshot, "2026-12-10");
 });
 test("monthly and category filters partition the whole without double counting", () => {
   for (const metric of ["count", "amount"]) {
@@ -142,7 +142,7 @@ test("future blank data remains null; recorded zero is preserved", () => {
     payments: null,
     shipments: null,
   });
-  assert.deepEqual(monthStats(data, "2026-12"), { payments: 1035510.86, shipments: 3171150 });
+  assert.deepEqual(monthStats(data, "2026-12"), { payments: 5672807.86, shipments: 4132410 });
   assert.ok(
     data.monthly.some((m) =>
       m.items.some((i) => i.payments === 0 || i.shipments === 0),
@@ -169,7 +169,7 @@ test("September close reconciles independently read daily totals and preserves c
       september[key],
     );
   assert.equal(data.coverage.moneyCompleteThrough, "2026-11-30");
-  assert.equal(data.coverage.leadsThrough, "2026-12-03");
+  assert.equal(data.coverage.leadsThrough, "2026-12-09");
   assert.equal(data.forecastMonth, "Ноябрь 2026");
   assert.deepEqual(
     data.forecast.map((r) => r.amount),
@@ -177,7 +177,7 @@ test("September close reconciles independently read daily totals and preserves c
   );
   assert.equal(data.pipeline.at(-1).count, 21);
   assert.deepEqual(monthStats(data, "2026-10"), {
-    payments: 14512357.5,
+    payments: 7558357.5,
     shipments: 19378549.5,
   });
 });
@@ -221,8 +221,8 @@ test("October partial period and source dates are preserved", () => {
   const stats = leadStats(leadRows(data, "2026-10"));
   assert.equal(stats.count, 203);
   close(stats.amount, 128927821.59);
-  assert.equal(data.coverage.paymentsThrough, "2026-12-03");
-  assert.equal(data.coverage.shipmentsThrough, "2026-12-02");
+  assert.equal(data.coverage.paymentsThrough, "2026-12-10");
+  assert.equal(data.coverage.shipmentsThrough, "2026-12-09");
   close(
     data.daily.shipments.find((r) => r.date === "2026-10-09").amount,
     29000,
@@ -258,7 +258,7 @@ test("history totals preserve source precision and incomplete months", () => {
   [18787835, 35453694.1, 69001130.95].forEach((n, i) => close(amounts[i], n));
   assert.ok(
     history.registers[2].months
-      .slice(9)
+      .slice(11)
       .every(
         (m) => m.amount === null && m.requests === null && m.pipeline === null,
       ),
@@ -306,8 +306,10 @@ test("reporting weeks include Thursday through Wednesday across month and year b
   assert.equal(reportingWeekStart("2026-12-03"), "2026-12-03");
   assert.equal(reportingWeekStart("2027-01-01"), "2026-12-31");
   const week = weeklyMetric(data, "2026-11-26", "leads");
-  assert.deepEqual(week.breakdown, { incoming: 42, outgoing: 36 });
-  assert.equal(week.current, 78);
+  assert.equal(week.breakdown.incoming, 43);
+  assert.equal(week.breakdown.outgoing, 37);
+  assert.equal(week.breakdown.unclassified, 1);
+  assert.equal(week.current, 81);
   assert.equal(week.previousStart, "2026-11-19");
   assert.equal(week.previousEnd, "2026-11-25");
   assert.equal(week.end, "2026-12-02");
@@ -317,7 +319,7 @@ test("September history supplement reconciles to closed cash report without alte
   const h = JSON.parse(
     fs.readFileSync(new URL("../src/data/history.json", import.meta.url)),
   );
-  assert.equal(h.completedMonths, 9);
+  assert.equal(h.completedMonths, 11);
   assert.equal(h.registersActivityCompletedMonths, 8);
   close(h.receipts[2].months[8], monthStats(data, "2026-09").payments);
   close(sum(h.receipts[2].months.slice(0, 9)), 114064841.89);

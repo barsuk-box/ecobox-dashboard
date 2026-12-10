@@ -8,14 +8,17 @@ test("weekly view compares periods and shows honest missing-data states", async 
     .getByRole("navigation", { name: "Разделы дашборда" })
     .getByRole("button", { name: "Недельная динамика" })
     .click();
-  await expect(page.getByLabel("Неделя сравнения")).toHaveValue("2026-11-26");
+  await expect(page.getByLabel("Неделя сравнения")).toHaveValue("2026-12-03");
   const deals = page.locator('[data-metric="leads"]');
-  await expect(deals.locator("strong")).toHaveText("78");
-  await expect(deals.locator(".deal-channels")).toContainText("42");
-  await expect(deals.locator(".deal-channels")).toContainText("36");
+  await expect(deals.locator("strong")).toHaveText("100");
+  await expect(deals.locator(".deal-channels")).toContainText("49");
+  await expect(deals.locator(".deal-channels")).toContainText("50");
   await expect(page.locator('[data-metric="output"]')).toContainText("Нет данных");
   await expect(page.locator(".expected-projects")).toHaveCount(0);
   await expect(page.locator(".weekly")).toContainText("Каменники");
+  const productionHistory = page.getByRole("region", { name: "История остатка производства" });
+  await expect(productionHistory).toContainText("9 150 283");
+  await expect(productionHistory).toContainText("4 413 283");
   await page.screenshot({
     path: ".private/weekly-desktop.png",
     fullPage: true,
@@ -38,25 +41,23 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
   await expect(
     page.getByRole("heading", { name: "Пульс бизнеса." }),
   ).toBeVisible();
-  await expect(page.locator(".kpi").first()).toContainText("1 702");
-  await expect(page.locator(".snapshot")).toContainText("03.12.2026");
+  await expect(page.locator(".kpi").first()).toContainText("2 057");
+  await expect(page.locator(".snapshot")).toContainText("10.12.2026");
   await expect(page.locator(".coverage-note")).toContainText(
-    "30 сентября 2026",
+    "30 ноября 2026",
   );
   await expect(page.locator(".coverage-note")).toContainText(
     "Текущий месяц не закрыт",
   );
   await expect(
-    page.getByLabel("Период отчёта").locator('option[value="2026-11"]'),
+    page.getByLabel("Период отчёта").locator('option[value="2027-01"]'),
   ).toHaveCount(0);
   await page.getByLabel("Период отчёта").selectOption("2026-10");
-  await expect(page.locator(".kpi").first()).toContainText("111 заявок");
-  await expect(page.locator(".kpi").first()).toContainText("38");
-  await expect(page.locator(".kpi").nth(1)).toContainText("3,47");
-  await expect(page.locator(".kpi").nth(2)).toContainText("11,7");
-  await expect(page.locator(".coverage-note")).not.toContainText(
-    "после даты среза",
-  );
+  await expect(page.locator(".kpi").first()).toContainText("202 заявок");
+  await expect(page.locator(".kpi").first()).toContainText("128,93");
+  await expect(page.locator(".kpi").nth(1)).toContainText("7,56");
+  await expect(page.locator(".kpi").nth(2)).toContainText("17,72");
+  await expect(page.locator(".coverage-note").filter({hasText:"после даты среза"})).toHaveCount(0);
   await page.getByLabel("Период отчёта").selectOption("2026-09");
   await expect(page.locator(".kpi").first()).toContainText("193 заявок");
   await expect(page.locator(".kpi").first()).toContainText("130,5");
@@ -64,7 +65,7 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
     page.getByText("более поздних записей в листе нет", { exact: false }),
   ).toHaveCount(0);
   await expect(page.locator(".kpi").nth(1)).toContainText("12,36");
-  await expect(page.locator(".kpi").nth(2)).toContainText("19,43");
+  await expect(page.locator(".kpi").nth(2)).toContainText("7,8");
   await expect(
     page.getByText("сентябрь неполный", { exact: false }),
   ).toHaveCount(0);
@@ -82,16 +83,16 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.screenshot({ path: ".private/desktop-light.png", fullPage: true });
   await page.getByLabel("Период отчёта").selectOption("2026-08");
-  await expect(page.locator(".kpi").nth(1)).toContainText("41,62");
+  await expect(page.locator(".kpi").nth(1)).toContainText("17,28");
   await page
     .getByRole("navigation", { name: "Разделы дашборда" })
     .getByRole("button", { name: "Новые заявки" })
     .click();
   await page
-    .getByLabel("Направление", { exact: true })
+    .locator(".category-select")
     .selectOption("Экобоксы");
   await page.getByLabel("Поиск направления").fill("Экобоксы");
-  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await expect(page.locator(".responsive-table tbody tr")).toHaveCount(1);
   await page.getByRole("button", { name: "Количество", exact: true }).click();
   await expect(page.locator(".chart-unit")).toContainText("Количество");
   const download = page.waitForEvent("download");
@@ -102,14 +103,11 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
     .getByRole("button", { name: "Воронка продаж" })
     .click();
   await expect(page.getByText("Дополнительно в портфеле")).toBeVisible();
-  await expect(page.getByText("Октябрь 2026", { exact: true })).toBeVisible();
-  await expect(page.locator(".kpi").nth(1)).toContainText("38 сделок");
-  await expect(page.locator(".kpi").first()).toContainText("94,36");
+  await expect(page.getByText("Ноябрь 2026", { exact: true })).toBeVisible();
+  await expect(page.locator(".kpi").nth(1)).toContainText("21 сделок");
+  await expect(page.locator(".kpi").first()).toContainText("156,79");
   const salesTrend = page.locator(".panel").filter({ has: page.getByRole("heading", { name: "Динамика стадий по неделям", exact: true }) });
-  const productionHistory = page.getByRole("region", { name: "История остатка производства" });
-  await expect(productionHistory).toContainText("28 132 539");
-  await expect(productionHistory).toContainText("18 016 400");
-  await expect(salesTrend.locator(".trends-readout")).toContainText("13 691 804");
+  await expect(salesTrend.locator(".trends-readout")).toContainText("9 223 586");
   await salesTrend.locator(".trends-picker select").selectOption("2026-10-08");
   await expect(salesTrend.locator(".trends-readout")).toContainText("15 630 000");
   await page.getByRole("button", { name: "Количество сделок", exact: true }).click();
@@ -117,15 +115,15 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
   await page.locator(".trends-legend").getByRole("button", { name: "Производство", exact: true }).click();
   await expect(salesTrend.locator(".trends-readout")).not.toContainText("Производство");
   await page.screenshot({ path: ".private/pipeline-trend.png", fullPage: true });
-  await page
-    .getByRole("navigation", { name: "Разделы дашборда" })
-    .getByRole("button", { name: "Денежный поток" })
-    .click();
-  await expect(page.getByText("Дневная динамика")).toBeVisible();
+  const navigation = page.getByRole("navigation", { name: "Разделы дашборда" });
+  await expect(navigation.getByRole("button", {name:"Денежный поток"})).toHaveCount(0);
+  await navigation.getByRole("button", {name:"Взвешенный пайплайн"}).click();
+  await expect(page.getByRole("heading", {name:"Прогноз декабря по отчётным неделям"})).toBeVisible();
+  await expect(page.locator(".weighted-grid").first()).toContainText("19 875 422");
   await page.getByRole("button", { name: "О данных", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByRole("dialog")).toContainText(
-    "Заявки представлены по 21 октября 2026",
+    "Заявки представлены по 9 декабря 2026",
   );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -142,7 +140,7 @@ for (const width of [320, 375, 390, 768])
       "Обзор",
       "Заявки",
       "Воронка",
-      "Деньги",
+      "Прогноз",
       "История",
     ].entries()) {
       if (width <= 760)
@@ -186,9 +184,10 @@ test("historical receipts and registers compare matching periods", async ({
     .locator(".sidebar nav")
     .getByRole("button", { name: "Статистика 2024–2026" })
     .click();
-  await expect(page.getByLabel("Период сравнения")).toHaveValue("9");
+  await expect(page.getByLabel("Период сравнения")).toHaveValue("11");
+  await page.getByLabel("Период сравнения").selectOption("9");
   await expect(page.locator(".history-cards").first()).toContainText(
-    "114 064 842",
+    "114 064 841",
   );
   await expect(page.locator(".history-cards").nth(1)).toContainText(
     "77 039 262",

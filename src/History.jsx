@@ -163,7 +163,7 @@ export default function History({ data }) {
             <span className="eyebrow">01 / ПОСТУПЛЕНИЯ</span>
             <h2>Поступления за 2024–2026 годы</h2>
             <p>
-              Без направления «Блины». За 2026 год учтены поступления по 3 декабря (декабрь неполный).
+              Без направления «Блины». За 2026 год учтены поступления по 10 декабря (декабрь неполный).
             </p>
           </div>
         </div>
@@ -183,7 +183,7 @@ export default function History({ data }) {
             <span className="eyebrow">02 / РЕГИСТРЫ</span>
             <h2>РегОтоп · динамика по годам</h2>
             <p>
-              Сумма за сентябрь подтверждена общим отчётом. Заявки и воронка
+              За октябрь и ноябрь показаны поступления по направлению «Регистры» из реестра оплат. Заявки и воронка
               сопоставимы по август включительно.
             </p>
           </div>
@@ -228,7 +228,12 @@ export default function History({ data }) {
           count={metric === "requests"}
         />
         <div className="history-general-september">
-          <h3>Сентябрь · общий отчёт</h3>
+          <h3>Новые заявки РегОтоп по общему отчёту</h3>
+          {["2026-10","2026-11"].map(month => {
+            const values = data.leads.filter(row => row.date.startsWith(month)).flatMap(row => row.items.filter(i=>i.name==="Реготоп"));
+            return <p key={month}>{months[Number(month.slice(5))-1]} · {format(values.reduce((sum,i)=>sum+(i.count??0),0),true)} заявок · {format(values.reduce((sum,i)=>sum+(i.amount??0),0))}</p>;
+          })}
+          <h4>Сентябрь</h4>
           <p>
             <strong>
               {format(history.registersSeptemberGeneral.requests, true)} заявки
