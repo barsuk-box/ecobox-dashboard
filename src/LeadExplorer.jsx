@@ -1,3 +1,4 @@
+import { crmWeekCount } from "./leadComparison.js";
 import "./lead-explorer.css";
 import React, { useState } from "react";
 import { channelCounts, latestCompleteWeek, reportingWeekStart, shift } from "./weekly.js";
@@ -16,7 +17,7 @@ export default function LeadExplorer({ data }) {
   const stats = (start, end) => {
     const values = leadStats(rows.filter(r => r.date >= start && r.date <= end));
     const crm = end === shift(start, 6) ? crmWeeks[start] : null;
-    return {...values, count: (category === "all" ? crm?.total : category === "Реготоп" ? crm?.directions["РегОтоп"] : null) ?? values.count};
+    return {...values, count: crmWeekCount(crm, category) ?? values.count};
   };
   const end = [shift(week, 6), data.coverage.leadsThrough].sort()[0];
   const current = end < week ? null : stats(week, end);
@@ -37,7 +38,7 @@ export default function LeadExplorer({ data }) {
     <div className="trends-readout"><div><span>Выбранная неделя</span><strong>{current ? format(current[metric]) : "Нет данных"}</strong><small>{current && `Записи по ${date(end)}`}</small></div><div><span>Предыдущая, за столько же дней</span><strong>{previous ? format(previous[metric]) : "Нет данных"}</strong></div><div><span>Изменение</span><strong>{current ? format(current[metric]-previous[metric]) : "—"}</strong><small>{previous?.[metric] > 0 ? `${Math.round((current[metric]/previous[metric]-1)*100)}%` : "Нет базы для процента"}</small></div></div>
     <p>{channels ? `Входящие: ${channels.incoming} · Исходящие: ${channels.outgoing}` : "Разбивка по каналам за весь период отсутствует"}</p>
     {channels?.unclassified > 0 && <p>Без разбивки по каналу · {channels.unclassified}</p>}
-    {crm && category === "all" && <>
+    {crm && crm.directions["Готовые изделия"] == null && category === "all" && <>
       <h3>Сделки по воронкам ЭкоБокс</h3>
       <div className="trends-readout">{Object.entries(crm.directions).map(([name, count]) => {
         const prior = crmWeeks[shift(week,-7)]?.directions[name];

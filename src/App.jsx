@@ -1,3 +1,4 @@
+import { crmWeekCount } from "./leadComparison.js";
 import { reportCount } from "./reportCount.js";
 import NovemberReview from "./NovemberReview.jsx";
 import LeadExplorer from "./LeadExplorer.jsx";
@@ -581,7 +582,7 @@ export default function App() {
       return grouped.map(point => {
         const fullWeek = month === "all" || (point.key.startsWith(month) && shift(point.key,6).startsWith(month));
         const crm = fullWeek ? crmWeeks[point.key] : null;
-        const value = scope === "all" ? crm?.total : scope === "Реготоп" ? crm?.directions["РегОтоп"] : null;
+        const value = crmWeekCount(crm, scope);
         return {...point, value: value ?? point.value};
       });
     }
