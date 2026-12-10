@@ -13,7 +13,11 @@ test("weekly view compares periods and shows honest missing-data states", async 
   await expect(deals.locator("strong")).toHaveText("100");
   await expect(deals.locator(".deal-channels")).toContainText("49");
   await expect(deals.locator(".deal-channels")).toContainText("50");
-  await expect(page.locator('[data-metric="output"]')).toContainText("Нет данных");
+  const release = page.locator('[data-metric="output"]');
+  await expect(release).toContainText("1 578 188");
+  await expect(release).toContainText("4 дек. — 10 дек.");
+  await expect(release).toContainText("1 146 290");
+  await expect(page.locator('[data-metric="shipments"]')).toContainText("988 060");
   await expect(page.locator(".expected-projects")).toHaveCount(0);
   await expect(page.locator(".weekly")).toContainText("Каменники");
   const productionHistory = page.getByRole("region", { name: "История остатка производства" });

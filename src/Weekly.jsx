@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { money, integer } from "./metrics.js";
-import { latestCompleteWeek, weeks, shift, weeklyMetric, outputMetric } from "./weekly.js";
+import { latestCompleteWeek, weeks, shift, weeklyMetric, overviewMetric } from "./weekly.js";
 
 import output from "./data/production-output.json";
 import production from "./data/production-sites.json";
@@ -59,10 +59,7 @@ export default function Weekly({ data }) {
         </label>
       </div>
       <p className="panel-note">
-        Неполную неделю сравниваем с теми же днями предыдущей. Дата отсечения
-        своя у каждого показателя. Пропуски не считаются нулями; значения после
-        даты среза исключены. Это суммы записей источника, а не подтверждение
-        полноты каждого дня.
+        Поступления и сделки — с четверга по среду. Для выпуска и отгрузок в сводках за 26 ноября — 2 декабря и 3–9 декабря использованы периоды производственного отчёта с пятницы по четверг.
       </p>
       <div className="weekly-cards">
         {[
@@ -70,10 +67,7 @@ export default function Weekly({ data }) {
           ["output", "Выпуск продукции на склад"],
           ...metrics.slice(2),
         ].map(([key, label]) => {
-          const m =
-            key === "output"
-              ? outputMetric(output.periods, start, data.snapshot)
-              : weeklyMetric(data, start, key);
+          const m = overviewMetric(data, output.periods, start, key);
           return (
             <article className="panel weekly-card" data-metric={key} key={key}>
               <h3>{label}</h3>

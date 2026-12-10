@@ -107,3 +107,22 @@ export function outputMetric(periods, start, snapshot) {
     delta: change(current, previous),
   };
 }
+
+export function overviewMetric(data, periods, week, metric) {
+  if (metric === "output" || metric === "shipments") {
+    const reports = periods.filter(row => row.reportedAt <= data.snapshot);
+    const report = reports.find(row => row.overviewWeek === week);
+    if (report) {
+      const field = metric === "output" ? "amount" : "shipments";
+      const previousStart = shift(report.start, -7);
+      const previousEnd = shift(report.end, -7);
+      const previous = reports.find(row => row.start === previousStart && row.end === previousEnd)?.[field] ?? null;
+      const current = report[field] ?? null;
+      return {
+        start: report.start, end: report.end, current, previous,
+        previousStart, previousEnd, partial: false, delta: change(current, previous),
+      };
+    }
+  }
+  return metric === "output" ? outputMetric(periods, week, data.snapshot) : weeklyMetric(data, week, metric);
+}

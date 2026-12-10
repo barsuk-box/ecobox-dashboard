@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import TrendChart from "./TrendChart.jsx";
-import { weeks, shift, weeklyMetric, outputMetric } from "./weekly.js";
+import { weeks, shift, weeklyMetric, overviewMetric } from "./weekly.js";
 import output from "./data/production-output.json";
 const series = [
   { key: "payments", label: "Поступления", color: "#528bff" },
-  { key: "shipments", label: "Отгрузки без блинов", color: "#ef869f" },
+  { key: "shipments", noteKey: "shipmentPeriod", label: "Отгрузки без блинов", color: "#ef869f" },
   { key: "output", noteKey: "outputPeriod", label: "Выпуск на склад", color: "#37c9b1" },
 ];
 const date = (s) => s.slice(8) + "." + s.slice(5, 7);
@@ -14,15 +14,17 @@ export default function WeeklyFlow({ data, start }) {
     .filter((s) => s <= start)
     .slice(0, count)
     .reverse()
-    .map((s) => ({
-      id: s,
-      short: date(s),
-      label: `${date(s)} — ${date(shift(s, 6))}`,
-      payments: weeklyMetric(data, s, "payments").current,
-      shipments: weeklyMetric(data, s, "shipments").current,
-      output: outputMetric(output.periods, s, data.snapshot).current,
-      outputPeriod: "Начало периода выпуска · " + outputMetric(output.periods, s, data.snapshot).start.split("-").reverse().join("."),
-    }));
+    .map((s) => {
+      const shipments = overviewMetric(data, output.periods, s, "shipments");
+      const release = overviewMetric(data, output.periods, s, "output");
+      const period = result => result.current == null ? null : date(result.start ?? s) + " — " + date(result.end);
+      return {
+        id: s, short: date(s), label: date(s) + " — " + date(shift(s, 6)),
+        payments: weeklyMetric(data, s, "payments").current,
+        shipments: shipments.current, shipmentPeriod: period(shipments),
+        output: release.current, outputPeriod: period(release),
+      };
+    });
   return (
     <section className="panel">
       <div className="weekly-toolbar">
