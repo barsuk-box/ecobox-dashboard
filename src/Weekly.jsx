@@ -84,7 +84,6 @@ export default function Weekly({ data }) {
                   : "Нет записей за выбранную неделю"}
                 {m.partial ? " · неполная неделя" : ""}
               </p>
-              {key === "leads" && start === "2026-12-10" && <small>Предварительно по Excel · предыдущая неделя по CRM</small>}
               {m.breakdown && <div className="deal-channels">
                 <div><span>Входящие обращения</span><b>{number(m.breakdown.incoming)}</b></div>
                 <div><span>Исходящие обращения</span><b>{number(m.breakdown.outgoing)}</b></div>

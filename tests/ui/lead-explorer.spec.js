@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("week click synchronizes daily direction breakdown", async ({ page }) => {
   await page.goto("");
-  await page.getByRole("navigation", { name: "Разделы дашборда" }).getByRole("button", { name: "Новые заявки" }).click();
+  await page.getByRole("navigation", { name: "Разделы дашборда" }).getByRole("button", { name: "Сделки" }).click();
   await page.getByRole("button", { name: "Выбрать период 22.10.2026 — 28.10.2026", exact: true }).click();
   await expect(page.getByLabel("Неделя для детализации")).toHaveValue("2026-10-22");
   await expect(page.locator(".lead-day")).toHaveCount(7);
@@ -12,19 +12,29 @@ test("week click synchronizes daily direction breakdown", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Выбрать период 26.11.2026 — 02.12.2026", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".lead-day").last()).toContainText("02.12.2026");
   const comparison = page.getByRole("region", { name: "Сравнение заявок по направлениям" });
-  await expect(comparison.locator(".lead-direction-card")).toHaveCount(8);
+  await expect(comparison.locator(".lead-direction-card")).toHaveCount(7);
   const reg = comparison.locator("article").filter({has:page.getByRole("heading",{name:"Реготоп",exact:true})});
-  await expect(reg.locator("strong").first()).toHaveText("71");
-  await expect(reg).toContainText("Предыдущая: 67");
+  await expect(reg.locator("strong").first()).toHaveText("67");
   await page.getByLabel("Неделя для детализации").selectOption("2026-12-03");
-  await expect(reg.locator("strong").first()).toHaveText("79");
-  await expect(reg).toContainText("Предыдущая: 71");
-  await expect(page.getByText("Входящие: 49 · Исходящие: 50", {exact:true})).toBeVisible();
+  await expect(reg.locator("strong").first()).toHaveText("43");
+  await expect(reg).toContainText("Предыдущая: 67");
+  await expect(page.getByText("Входящие: 51 · Исходящие: 2", {exact:true})).toBeVisible();
   const counts = reg.getByRole("table", {name:"Количество по каналам"});
-  await expect(counts.locator("td")).toHaveText(["42", "38", "37", "33"]);
+  await expect(counts.locator("td")).toHaveText(["43", "36", "0", "31"]);
   await page.getByLabel("Неделя для детализации").selectOption("2026-12-10");
   await expect(counts.locator("tbody tr").last().locator("td").first()).toHaveText("31");
   await expect(reg.getByRole("table", {name:"Суммы по каналам"})).toContainText("330 246 ₽");
   await page.setViewportSize({ width: 320, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+test("marketing weeks update lead quality and costs independently of deals", async ({page}) => {
+  await page.goto("");
+  await page.locator(".sidebar nav").getByRole("button",{name:"Лиды",exact:true}).click();
+  const report = page.getByRole("region",{name:"Лиды ЭкоБокс"});
+  await expect(report.locator(".weekly-card strong")).toHaveText(["185","32","509 ₽","1 895 ₽"]);
+  await expect(report.getByRole("table",{name:"Состав обращений"})).toContainText("682");
+  await report.locator("select").selectOption("2026-12-03");
+  await expect(report.locator(".weekly-card strong").first()).toHaveText("102");
+  await report.getByRole("button",{name:"Стоимость",exact:true}).click();
+  await expect(report.locator("select")).toHaveValue("2026-12-03");
 });

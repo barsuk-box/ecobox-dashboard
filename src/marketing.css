@@ -1,0 +1,28 @@
+.marketing-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 510px), 1fr));
+  gap: 18px;
+}
+.marketing table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.marketing th, .marketing td {
+  padding: 10px 3px;
+  text-align: right;
+  border-bottom: 1px solid #7089aa30;
+  overflow-wrap: anywhere;
+}
+.marketing th:first-child { width: 34%; text-align: left; }
+.marketing tbody th { font-weight: 400; }
+.marketing td:nth-child(2) { font-weight: 800; }
+.marketing thead { color: var(--muted); font-size: 12px; }
+@media (max-width: 520px) {
+  .marketing-details .panel { padding: 10px; }
+  .marketing table, .marketing thead { font-size: 11px; }
+  .marketing th, .marketing td { padding: 8px 2px; }
+  .marketing th:first-child { width: 30%; }
+}

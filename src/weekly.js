@@ -1,4 +1,3 @@
-import weeklyDeals from "./data/weekly-deals.json" with { type: "json" };
 import { sum } from "./metrics.js";
 import { shift, reportingWeekStart } from "./calendar.js";
 export { shift, reportingWeekStart, latestCompleteWeek } from "./calendar.js";
@@ -33,10 +32,7 @@ export function channelCounts(data, from, through, category = "all") {
 // Each metric uses its own source cutoff; the comparison has the same number of calendar days.
 export function weeklyMetric(data, start, metric, group = "all") {
   const dealWeek = metric === "leads" && group === "all";
-  const breakdownFor = (week, through) => dealWeek && through === shift(week, 6) && through <= data.snapshot ? weeklyDeals[week] : undefined;
-  const weekEnd = shift(start, 6);
-  const breakdown = breakdownFor(start, weekEnd);
-  const coverage = breakdown ? weekEnd :
+  const coverage =
     metric === "leads"
       ? data.coverage.leadsThrough
       : data.coverage[metric + "Through"];
@@ -45,9 +41,6 @@ export function weeklyMetric(data, start, metric, group = "all") {
     previousEnd = shift(end, -7);
   const value = (from, through) => {
     if (through < from) return null;
-    const manual = breakdownFor(from, through);
-    if (manual) return manual.total;
-    if (metric === "leads" && group === "registers" && through === shift(from, 6) && weeklyDeals[from]?.directions["РегОтоп"] != null) return weeklyDeals[from].directions["РегОтоп"];
     const rows = (metric === "leads" ? data.leads : data.daily[metric]).filter(
       (r) => r.date >= from && r.date <= through,
     );
@@ -70,7 +63,7 @@ export function weeklyMetric(data, start, metric, group = "all") {
   };
   const current = value(start, end),
     previous = value(previousStart, previousEnd);
-  const channels = breakdown ?? (dealWeek ? channelCounts(data, start, end) : null);
+  const channels = dealWeek ? channelCounts(data, start, end) : null;
   return {
     ...(channels ? { breakdown: channels } : {}),
     current,

@@ -1,9 +1,9 @@
-import { crmWeekCount } from "./leadComparison.js";
-import { reportCount } from "./reportCount.js";
+import MarketingLeads from "./MarketingLeads.jsx";
 import NovemberReview from "./NovemberReview.jsx";
 import LeadExplorer from "./LeadExplorer.jsx";
 import React, { useState, useMemo, useEffect } from "react";
 import {
+  Users,
   Box,
   LayoutDashboard,
   ChartNoAxesCombined,
@@ -49,8 +49,6 @@ import {
 import Assembly from "./Assembly.jsx";
 import Weekly from "./Weekly.jsx";
 import History from "./History.jsx";
-import crmWeeks from "./data/weekly-deals.json" with { type: "json" };
-import { shift } from "./calendar.js";
 import WeightedPipeline, { DecemberPipeline } from "./WeightedPipeline.jsx";
 import PipelineTrend from "./PipelineTrend.jsx";
 
@@ -90,10 +88,11 @@ const tabs = [
   },
   {
     id: "leads",
-    label: "Новые заявки",
-    short: "Заявки",
+    label: "Сделки",
+    short: "Сделки",
     icon: ChartNoAxesCombined,
   },
+  { id: "marketing", label: "Лиды", short: "Лиды", icon: Users },
   { id: "pipeline", label: "Воронка продаж", short: "Воронка", icon: Filter },
   { id: "weighted", label: "Взвешенный пайплайн", short: "Прогноз", icon: SlidersHorizontal },
   {
@@ -108,7 +107,8 @@ const titles = {
   history: ["Динамика в перспективе", "Поступления и регистры · 2024–2026."],
   weekly: ["Неделя в фокусе", "Движение денег, спрос и выполнение заказов."],
   overview: ["Пульс бизнеса", "Всё, что важно. В одном пространстве."],
-  leads: ["От интереса к заказу", "Динамика входящего спроса по направлениям."],
+  marketing: ["Лиды ЭкоБокс", "Качество обращений и стоимость привлечения."],
+  leads: ["От интереса к заказу", "Входящие и исходящие сделки по направлениям."],
   pipeline: ["В фокусе — сделки", "Текущий портфель и прогноз поступлений."],
 };
 const day = (s) =>
@@ -181,7 +181,7 @@ function LineChart({
   points,
   metric = "amount",
   granularity = "week",
-  seriesName = "Сумма заявок",
+  seriesName = "Сумма сделок",
 }) {
   const [hover, setHover] = useState(null);
   useEffect(() => setHover(null), [points]);
@@ -201,12 +201,12 @@ function LineChart({
   return (
     <div className="line-chart">
       <div className="chart-unit">
-        {metric === "count" ? "Количество заявок" : seriesName + ", млн ₽"}
+        {metric === "count" ? "Количество сделок" : seriesName + ", млн ₽"}
       </div>
       <svg
         viewBox={`0 0 ${w} ${h}`}
         role="img"
-        aria-label="Динамика заявок за выбранный период"
+        aria-label="Динамика сделок за выбранный период"
       >
         <defs>
           <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
@@ -345,7 +345,7 @@ function CFO({ rows }) {
           </div>
         ))}
         {stats.length > 5 && (
-          <small>Ещё {stats.length - 5} направления — в разделе «Заявки»</small>
+          <small>Ещё {stats.length - 5} направления — в разделе «Сделки»</small>
         )}
       </div>
     </div>
@@ -387,7 +387,7 @@ function exportCSV(tab, month, rows) {
     ];
   else
     values = [
-      ["Дата", "ЦФО", "Количество заявок", "Сумма, руб."],
+      ["Дата", "ЦФО", "Количество сделок", "Сумма, руб."],
       ...rows.flatMap((r) =>
         r.items
           .filter((i) => i.amount != null || i.count != null)
@@ -474,7 +474,7 @@ function SourceModal({ close }) {
           </dd>
         </dl>
         <p>
-          Поступления суммируются по датированным операциям реестра оплат. Сделки 10–16 декабря — предварительно по Excel. Предыдущие недели с 29 октября взяты из вкладки «ЭКОБОКС», прогноз — из сводки взвешенного пайплайна. Дневные заявки, суммы заявок, отгрузки и производство взяты из Excel.
+          Поступления суммируются по датированным операциям реестра оплат. Лиды — из отдельного отчёта Google, сделки — из Excel, прогноз — из сводки взвешенного пайплайна. Дневные заявки, суммы заявок, отгрузки и производство взяты из Excel.
         </p>
         <p>
           {data.coverage.moneyCompleteThrough
@@ -487,7 +487,7 @@ function SourceModal({ close }) {
             : data.coverage.leadsThrough === data.coverage.moneyCompleteThrough
               ? " Период заявок совпадает с закрытым денежным периодом."
               : ""}{" "}
-          Пустые будущие периоды не считаются нулевыми. Сумма заявок не является
+          Пустые будущие периоды не считаются нулевыми. Сумма сделок не является
           выручкой; разница поступлений и отгрузок не является прибылью или
           остатком денег. Заявки без суммы учтены в количестве; денежный итог
           включает только заполненные суммы.
@@ -530,22 +530,8 @@ export default function App() {
     ms = monthStats(data, month),
     pipe = sum(data.pipeline.map((p) => p.amount)),
     pipeCount = sum(data.pipeline.map((p) => p.count));
-  const scope = tab === "leads" ? category : "all";
-  const count = reportCount(data, month, scope, stats.count);
-  const points = useMemo(() => {
-    const grouped = groupLeads(rows, granularity, metric);
-    if (granularity === "week" && metric === "count") {
-      return grouped.map(point => {
-        const fullWeek = month === "all" || (point.key.startsWith(month) && shift(point.key,6).startsWith(month));
-        const crm = fullWeek ? crmWeeks[point.key] : null;
-        const value = crmWeekCount(crm, scope);
-        return {...point, value: value ?? point.value};
-      });
-    }
-    return granularity === "month" && metric === "count"
-      ? grouped.map(p => ({ ...p, value: reportCount(data, p.key, scope, p.value) }))
-      : grouped;
-  }, [rows, granularity, metric, scope, month]);
+  const count = stats.count;
+  const points = useMemo(() => groupLeads(rows, granularity, metric), [rows, granularity, metric]);
   const months = data.monthly.filter(
     (m) => m.payments !== null || m.shipments !== null,
   );
@@ -698,7 +684,7 @@ export default function App() {
             </div>
             <div className="hero-index">ЭБ / 26</div>
           </section>
-          {tab === "weighted" ? (
+          {tab === "marketing" ? <MarketingLeads /> : tab === "weighted" ? (
             <>
               <Panel title="Взвешенный пайплайн декабря" sub="Прогноз ОП на 17 декабря 2026 · продуктовый состав не указан" className="detail-panel">
                 <DecemberPipeline />
@@ -827,9 +813,9 @@ export default function App() {
                   <>
                     <KPI
                       index={0}
-                      label="Сумма новых заявок"
+                      label="Сумма сделок"
                       value={compact(stats.amount)}
-                      sub={`${integer(count)} заявок · данные по ${day(data.coverage.leadsThrough)}`}
+                      sub={`${integer(count)} сделок · данные по ${day(data.coverage.leadsThrough)}`}
                       icon={ChartNoAxesCombined}
                       color={colors[0]}
                     />
@@ -864,8 +850,8 @@ export default function App() {
               {(tab === "overview" || tab === "leads") && (
                 <div className="chart-layout">
                   <Panel
-                    title="Динамика заявок"
-                    sub="Полные недели по всем сделкам с 29 октября по 9 декабря — отчёт ЭКОБОКС. Дни, суммы и неполные недели — Excel. Итог ноября — 175 заявок."
+                    title="Динамика сделок"
+                    sub="Входящие и исходящие сделки по данным Excel."
                     action={
                       <Segment
                         value={metric}
@@ -904,7 +890,7 @@ export default function App() {
                       )}
                       <span className="chart-key">
                         <i />
-                        Новые заявки
+                        Сделки
                       </span>
                     </div>
                     <LineChart
@@ -937,7 +923,7 @@ export default function App() {
               )}
               {tab === "leads" && (
                 <Panel
-                  title="Заявки по направлениям"
+                  title="Сделки по направлениям"
                   sub="Количество, сумма и доля за выбранный период"
                   className="detail-panel"
                   action={

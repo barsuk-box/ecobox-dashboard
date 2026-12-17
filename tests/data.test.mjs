@@ -306,10 +306,9 @@ test("reporting weeks include Thursday through Wednesday across month and year b
   assert.equal(reportingWeekStart("2026-12-03"), "2026-12-03");
   assert.equal(reportingWeekStart("2027-01-01"), "2026-12-31");
   const week = weeklyMetric(data, "2026-11-26", "leads");
-  assert.equal(week.breakdown.incoming, 43);
-  assert.equal(week.breakdown.outgoing, 37);
-  assert.equal(week.breakdown.unclassified, 1);
-  assert.equal(week.current, 81);
+  assert.equal(week.breakdown.incoming, 42);
+  assert.equal(week.breakdown.outgoing, 36);
+  assert.equal(week.current, 78);
   assert.equal(week.previousStart, "2026-11-19");
   assert.equal(week.previousEnd, "2026-11-25");
   assert.equal(week.end, "2026-12-02");

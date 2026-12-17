@@ -1,24 +1,4 @@
 import { channelCounts, shift } from "./weekly.js";
-import crmWeeks from "./data/weekly-deals.json" with { type: "json" };
-
-const funnels = {
-  "Реготоп": "РегОтоп",
-  "Контрактное производство": "Контрактное производство LaserProf",
-  "Готовые изделия": "Готовые изделия",
-};
-
-export function crmWeekCount(week, category) {
-  return category === "all" ? week?.total : week?.directions[funnels[category]];
-}
-
-export function directionChannels(data, name, from, through, crm) {
-  const outgoing = crm?.outgoingByDirection?.[funnels[name]];
-  if (outgoing != null) {
-    return {incoming: crmWeekCount(crm, name) - outgoing, outgoing, includesUnknown: !!crm.unclassified};
-  }
-  if (crmWeekCount(crm, name) != null) return null;
-  return channelCounts(data, from, through, name);
-}
 
 function amountChannels(data, name, from, through, amount) {
   if (amount == null || !data.coverage.outgoingFrom || from < data.coverage.outgoingFrom ||
@@ -40,26 +20,21 @@ export function compareDirections(data, start, category = "all") {
       .filter(v => typeof v === "number");
     return values.length ? Math.round(values.reduce((a,b) => a+b, 0)*100)/100 : null;
   };
-  const crm = end === shift(start, 6) ? crmWeeks[start] : null;
-  const priorCrm = previousEnd === shift(previousStart, 6) ? crmWeeks[previousStart] : null;
-  const names = [...data.categories];
-  if (crmWeekCount(crm, "Готовые изделия") != null) names.push("Готовые изделия");
+  const names = data.categories;
   const rows = names.filter(name => category === "all" || name === category).map(name => {
-    const keys = name === "Готовые изделия" ? ["count"] : ["count", "amount"];
-    const metrics = keys.map(key => {
-      const google = key === "count" && crmWeekCount(crm, name) != null;
-      const current = google ? crmWeekCount(crm, name) : total(name, start, end, key);
-      const previous = google ? crmWeekCount(priorCrm, name) ?? null : total(name, previousStart, previousEnd, key);
+    const metrics = ["count", "amount"].map(key => {
+      const current = total(name, start, end, key);
+      const previous = total(name, previousStart, previousEnd, key);
       const delta = current == null || previous == null ? null : Math.round((current - previous) * 100) / 100;
-      const channels = (from, through, value, week) => {
+      const channels = (from, through, value) => {
         if (value == null) return null;
         return key === "amount"
           ? amountChannels(data, name, from, through, value)
-          : directionChannels(data, name, from, through, google ? week : null);
+          : channelCounts(data, from, through, name);
       };
-      const currentChannels = channels(start, end, current, crm);
-      const previousChannels = channels(previousStart, previousEnd, previous, priorCrm);
-      return {key, current, previous, delta, currentChannels, previousChannels, source: google ? "Google" : "Excel",
+      const currentChannels = channels(start, end, current);
+      const previousChannels = channels(previousStart, previousEnd, previous);
+      return {key, current, previous, delta, currentChannels, previousChannels, source: "Excel",
         percent: delta == null || previous === 0 ? null : delta / Math.abs(previous) * 100};
     });
     return {name, metrics};

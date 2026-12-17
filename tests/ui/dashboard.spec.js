@@ -46,9 +46,9 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
     page.getByRole("heading", { name: "Пульс бизнеса." }),
   ).toBeVisible();
   await expect(page.locator(".chart-layout .panel")).toHaveCount(1);
-  await expect(page.locator(".chart-layout")).toContainText("Динамика заявок");
+  await expect(page.locator(".chart-layout")).toContainText("Динамика сделок");
   await expect(page.locator(".bottom-layout")).toHaveCount(0);
-  await expect(page.locator(".kpi").first()).toContainText("2 153");
+  await expect(page.locator(".kpi").first()).toContainText("2 238");
   await expect(page.locator(".snapshot")).toContainText("17.12.2026");
   await expect(page.locator(".coverage-note")).toContainText(
     "30 ноября 2026",
@@ -60,13 +60,13 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
     page.getByLabel("Период отчёта").locator('option[value="2027-01"]'),
   ).toHaveCount(0);
   await page.getByLabel("Период отчёта").selectOption("2026-10");
-  await expect(page.locator(".kpi").first()).toContainText("202 заявок");
+  await expect(page.locator(".kpi").first()).toContainText("202 сделок");
   await expect(page.locator(".kpi").first()).toContainText("128,93");
   await expect(page.locator(".kpi").nth(1)).toContainText("7,56");
   await expect(page.locator(".kpi").nth(2)).toContainText("17,72");
   await expect(page.locator(".coverage-note").filter({hasText:"после даты среза"})).toHaveCount(0);
   await page.getByLabel("Период отчёта").selectOption("2026-09");
-  await expect(page.locator(".kpi").first()).toContainText("193 заявок");
+  await expect(page.locator(".kpi").first()).toContainText("193 сделок");
   await expect(page.locator(".kpi").first()).toContainText("130,5");
   await expect(
     page.getByText("более поздних записей в листе нет", { exact: false }),
@@ -93,7 +93,7 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
   await expect(page.locator(".kpi").nth(1)).toContainText("17,28");
   await page
     .getByRole("navigation", { name: "Разделы дашборда" })
-    .getByRole("button", { name: "Новые заявки" })
+    .getByRole("button", { name: "Сделки" })
     .click();
   await expect(page.locator(".chart-layout")).toContainText("Направления бизнеса");
   await page
@@ -146,7 +146,8 @@ for (const width of [320, 375, 390, 768])
     for (const [i, name] of [
       "Недели",
       "Обзор",
-      "Заявки",
+      "Сделки",
+      "Лиды",
       "Воронка",
       "Прогноз",
       "История",
