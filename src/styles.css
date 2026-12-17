@@ -603,6 +603,9 @@ select option {
   height: 40px;
   opacity: 0.19;
 }
+.chart-layout > :only-child {
+  grid-column: 1 / -1;
+}
 .chart-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr);

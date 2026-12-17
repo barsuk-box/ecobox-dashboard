@@ -45,6 +45,9 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
   await expect(
     page.getByRole("heading", { name: "Пульс бизнеса." }),
   ).toBeVisible();
+  await expect(page.locator(".chart-layout .panel")).toHaveCount(1);
+  await expect(page.locator(".chart-layout")).toContainText("Динамика заявок");
+  await expect(page.locator(".bottom-layout")).toHaveCount(0);
   await expect(page.locator(".kpi").first()).toContainText("2 153");
   await expect(page.locator(".snapshot")).toContainText("17.12.2026");
   await expect(page.locator(".coverage-note")).toContainText(
@@ -92,6 +95,7 @@ test("desktop filters, themes, navigation, search, export and source dialog", as
     .getByRole("navigation", { name: "Разделы дашборда" })
     .getByRole("button", { name: "Новые заявки" })
     .click();
+  await expect(page.locator(".chart-layout")).toContainText("Направления бизнеса");
   await page
     .locator(".category-select")
     .selectOption("Экобоксы");

@@ -299,50 +299,6 @@ function LineChart({
     </div>
   );
 }
-function MoneyChart({ rows }) {
-  const max = Math.max(
-    1,
-    ...rows.flatMap((r) => [r.payments || 0, r.shipments || 0]),
-  );
-  return (
-    <>
-      <div className="legend">
-        <span>
-          <b style={{ background: colors[0] }} />
-          Поступления
-        </span>
-        <span>
-          <b style={{ background: colors[1] }} />
-          Отгрузки без блинов
-        </span>
-        <span className="legend-unit">млн ₽</span>
-      </div>
-      <div className="bar-chart">
-        {rows.map((r) => (
-          <div className="bar-column" key={r.month}>
-            <div className="bar-pair">
-              {["payments", "shipments"].map((k, i) => (
-                <div
-                  className="bar"
-                  key={k}
-                  tabIndex="0"
-                  aria-label={`${monthName(r.month)}, ${i ? "отгрузки" : "поступления"}: ${money(r[k])}`}
-                  style={{
-                    height: `${((r[k] || 0) / max) * 100}%`,
-                    background: colors[i],
-                  }}
-                >
-                  <span>{money(r[k])}</span>
-                </div>
-              ))}
-            </div>
-            <span>{monthName(r.month)}</span>
-          </div>
-        ))}
-      </div>
-    </>
-  );
-}
 function CFO({ rows }) {
   const stats = data.categories
     .map((name, i) => ({
@@ -395,10 +351,10 @@ function CFO({ rows }) {
     </div>
   );
 }
-function Funnel({ full = false }) {
+function Funnel() {
   const max = Math.max(...data.pipeline.map((s) => s.amount));
   return (
-    <div className={"funnel " + (full ? "full" : "")}>
+    <div className="funnel full">
       {data.pipeline.map((s, i) => (
         <div className="funnel-row" key={s.stage}>
           <div className="funnel-stage">
@@ -593,7 +549,6 @@ export default function App() {
   const months = data.monthly.filter(
     (m) => m.payments !== null || m.shipments !== null,
   );
-  const moneyRows = months.filter((m) => month === "all" || m.month === month);
   const cfoRows = data.categories
     .map((name, i) => ({
       name,
@@ -958,57 +913,26 @@ export default function App() {
                       granularity={granularity}
                     />
                   </Panel>
-                  <Panel
-                    title="Направления бизнеса"
-                    sub="Доля в сумме новых заявок"
-                    action={
-                      <button
-                        className="icon-button"
-                        aria-label="Подробно о направлениях"
-                        onClick={() => {
-                          navigate("leads");
-                          setCategory("all");
-                        }}
-                      >
-                        <ArrowUpRight size={19} />
-                      </button>
-                    }
-                  >
-                    <CFO rows={rows} />
-                  </Panel>
-                </div>
-              )}
-              {tab === "overview" && (
-                <div className="bottom-layout">
-                  <Panel
-                    title="Поступления и отгрузки"
-                    sub="Объём операций по месяцам"
-                    action={
-                      <button
-                        className="text-button"
-                        onClick={() => navigate("history")}
-                      >
-                        Подробнее <ArrowUpRight size={15} />
-                      </button>
-                    }
-                  >
-                    <MoneyChart rows={moneyRows} />
-                  </Panel>
-                  <Panel
-                    title="Воронка продаж"
-                    sub={`Состояние на ${pipelineLabel}`}
-                    action={
-                      <button
-                        className="icon-button"
-                        aria-label="Открыть воронку"
-                        onClick={() => navigate("pipeline")}
-                      >
-                        <ArrowUpRight size={19} />
-                      </button>
-                    }
-                  >
-                    <Funnel />
-                  </Panel>
+                  {tab === "leads" && (
+                    <Panel
+                      title="Направления бизнеса"
+                      sub="Доля в сумме новых заявок"
+                      action={
+                        <button
+                          className="icon-button"
+                          aria-label="Подробно о направлениях"
+                          onClick={() => {
+                            navigate("leads");
+                            setCategory("all");
+                          }}
+                        >
+                          <ArrowUpRight size={19} />
+                        </button>
+                      }
+                    >
+                      <CFO rows={rows} />
+                    </Panel>
+                  )}
                 </div>
               )}
               {tab === "leads" && (
@@ -1098,7 +1022,7 @@ export default function App() {
                       title="Стадии продаж"
                       sub="По листу Pipeline. Итоги учитывают стадии с заполненными данными."
                     >
-                      <Funnel full />
+                      <Funnel />
                     </Panel>
                     <Panel title="Прогноз оплат" sub={data.forecastMonth}>
                       <div className="forecast-total">
