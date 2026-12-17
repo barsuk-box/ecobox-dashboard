@@ -6,7 +6,7 @@ export default function LeadComparison({ data, week, category }) {
   const comparison = compareDirections(data, week, category);
   return <section aria-label="Сравнение заявок по направлениям">
     <h3>Заявки по направлениям</h3>
-    <p>{date(week)} — {date(comparison.end)} против {date(comparison.previousStart)} — {date(comparison.previousEnd)}. Количество по трём воронкам — из вкладки «ЭКОБОКС». Суммы и детализация по отдельным продуктам — из Excel.</p>
+    <p>{date(week)} — {date(comparison.end)} против {date(comparison.previousStart)} — {date(comparison.previousEnd)}. {week === "2026-12-10" ? "Для сопоставимости обе недели по продуктам показаны по Excel." : "Количество по трём воронкам — из вкладки «ЭКОБОКС»."} Суммы и детализация по отдельным продуктам — из Excel.</p>
     <div className="lead-comparisons">{comparison.rows.map(row => <article className="lead-direction-card" key={row.name}>
       <h4>{row.name}</h4>
       {row.metrics.map(m => {

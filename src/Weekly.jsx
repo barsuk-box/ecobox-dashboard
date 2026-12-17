@@ -59,7 +59,7 @@ export default function Weekly({ data }) {
         </label>
       </div>
       <p className="panel-note">
-        Поступления и сделки — с четверга по среду. Для выпуска и отгрузок в сводках за 26 ноября — 2 декабря и 3–9 декабря использованы периоды производственного отчёта с пятницы по четверг.
+        Поступления и сделки — с четверга по среду. Для выпуска и отгрузок начиная со сводки за 26 ноября — 2 декабря использованы периоды производственного отчёта с пятницы по четверг.
       </p>
       <div className="weekly-cards">
         {[
@@ -84,6 +84,7 @@ export default function Weekly({ data }) {
                   : "Нет записей за выбранную неделю"}
                 {m.partial ? " · неполная неделя" : ""}
               </p>
+              {key === "leads" && start === "2026-12-10" && <small>Предварительно по Excel · предыдущая неделя по CRM</small>}
               {m.breakdown && <div className="deal-channels">
                 <div><span>Входящие обращения</span><b>{number(m.breakdown.incoming)}</b></div>
                 <div><span>Исходящие обращения</span><b>{number(m.breakdown.outgoing)}</b></div>

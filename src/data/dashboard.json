@@ -1,17 +1,17 @@
 {
-  "snapshot": "2026-12-10",
+  "snapshot": "2026-12-17",
   "coverage": {
     "leadsFrom": "2026-01-12",
-    "leadsThrough": "2026-12-09",
-    "paymentsThrough": "2026-12-10",
-    "shipmentsThrough": "2026-12-09",
+    "leadsThrough": "2026-12-16",
+    "paymentsThrough": "2026-12-16",
+    "shipmentsThrough": "2026-12-16",
     "moneyCompleteThrough": "2026-11-30",
     "firstMonth": "2026-01",
     "lastMonth": "2026-12",
     "outgoingFrom": "2026-11-26",
-    "outgoingThrough": "2026-12-02"
+    "outgoingThrough": "2026-12-16"
   },
-  "sourceHash": "2fadd2f31815ff5a98a22a3cee53e847c314358cc99a974810ea4438e7fddbbe",
+  "sourceHash": "7908ad728bcfe8e861fc274fcd74efad835db75c9ae1095069bd4fec863f090c",
   "categories": [
     "Реготоп",
     "Контрактное производство",
@@ -10203,7 +10203,7 @@
         },
         {
           "name": "Контрактное производство",
-          "count": 1.0,
+          "count": 2.0,
           "amount": 0.0
         },
         {
@@ -10343,8 +10343,8 @@
         },
         {
           "name": "Экобоксы",
-          "count": 1.0,
-          "amount": 0.0
+          "count": 2.0,
+          "amount": 6858500.0
         },
         {
           "name": "Постаматы",
@@ -10385,6 +10385,231 @@
           "name": "Контрактное производство",
           "count": null,
           "amount": null
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 24.0,
+          "amount": 5830908.25
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 6.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 12.0,
+          "amount": 1843847.86
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 1.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 7.0,
+          "amount": 39630.0
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 5.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": 3.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 19.0,
+          "amount": 2368943.82
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 7.0,
+          "amount": 320073.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 9.0,
+          "amount": 4004343.04
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 1.0,
+          "amount": 0.0
         },
         {
           "name": "Экобоксы",
@@ -11008,13 +11233,13 @@
       "items": [
         {
           "name": "регистры",
-          "payments": 5621582.86,
-          "shipments": 1988920.0
+          "payments": 7450708.96,
+          "shipments": 4782805.91
         },
         {
           "name": "контракт",
-          "payments": 9625,
-          "shipments": 0
+          "payments": 60425,
+          "shipments": 3000.0
         },
         {
           "name": "постоматы",
@@ -11047,8 +11272,8 @@
           "payments": null
         }
       ],
-      "payments": 5672807.86,
-      "shipments": 4132410.0
+      "payments": 7552733.96,
+      "shipments": 6929295.91
     }
   ],
   "daily": {
@@ -13659,6 +13884,7 @@
       },
       {
         "date": "2026-12-01",
+        "amount": 630484.86,
         "values": [
           591284.86,
           null,
@@ -13668,11 +13894,11 @@
           null,
           null,
           null
-        ],
-        "amount": 630484.86
+        ]
       },
       {
         "date": "2026-12-03",
+        "amount": 788378,
         "values": [
           785378,
           3000,
@@ -13682,11 +13908,11 @@
           null,
           null,
           null
-        ],
-        "amount": 788378
+        ]
       },
       {
         "date": "2026-12-07",
+        "amount": 9025,
         "values": [
           null,
           6625,
@@ -13696,11 +13922,11 @@
           null,
           null,
           null
-        ],
-        "amount": 9025
+        ]
       },
       {
         "date": "2026-12-08",
+        "amount": 4244920,
         "values": [
           4244920,
           null,
@@ -13710,8 +13936,77 @@
           null,
           null,
           null
-        ],
-        "amount": 4244920
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "amount": 1561352.7,
+        "values": [
+          1561352.7,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "amount": 103383.4,
+        "values": [
+          103383.4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "amount": 65700,
+        "values": [
+          53700,
+          12000,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "amount": 90490,
+        "values": [
+          66690,
+          23800,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "amount": 59000,
+        "values": [
+          44000,
+          15000,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       }
     ],
     "shipments": [
@@ -16171,6 +16466,45 @@
           null,
           null
         ]
+      },
+      {
+        "date": "2026-12-11",
+        "amount": 2125026.0,
+        "values": [
+          2125026.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "amount": 587177.91,
+        "values": [
+          584177.91,
+          3000.0,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "amount": 84682.0,
+        "values": [
+          84682.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
       }
     ]
   },
@@ -16350,6 +16684,321 @@
         {
           "name": "Фасадные металлокассеты",
           "count": 1.0,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 1.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Контрактное производство",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Экобоксы",
+          "count": 1.0,
+          "amount": 6694000.0
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 15.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 6.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 3.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Контрактное производство",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 2.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 5.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": 3.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 7.0,
+          "amount": 330246.2
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 5.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Корзины для кондиционеров",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Блины",
+          "count": null,
+          "amount": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        {
+          "name": "Реготоп",
+          "count": 4.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Контрактное производство",
+          "count": 1.0,
+          "amount": 0.0
+        },
+        {
+          "name": "Экобоксы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Постаматы",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Мехобработка",
+          "count": null,
+          "amount": null
+        },
+        {
+          "name": "Фасадные металлокассеты",
+          "count": null,
           "amount": null
         },
         {

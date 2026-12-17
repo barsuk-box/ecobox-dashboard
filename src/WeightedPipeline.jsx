@@ -66,6 +66,6 @@ export function DecemberPipeline() {
     })} />
     <p>В прогноз входят будущие заявки на {money(report.futureReceipts)}. Взвешенные суммы взяты из сводки отдела продаж.</p>
     <h3>Категории прогноза декабря</h3>
-    <Categories categories={categories} date="10 декабря" />
+    <Categories categories={categories} date="17 декабря" />
   </div>;
 }

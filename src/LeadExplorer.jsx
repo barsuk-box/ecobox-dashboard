@@ -46,7 +46,7 @@ export default function LeadExplorer({ data }) {
           <small>{prior == null ? "Нет сопоставимой недели" : `${count > prior ? "+" : ""}${count-prior} к предыдущей неделе`}</small></div>;
       })}</div>
     </>}
-    <p>Недельные итоги сделок и воронки с 29 октября взяты из отчёта ЭКОБОКС. Суммы и дневная детализация по продуктам — по строкам Excel. Состав дневных записей может отличаться от недельного отчёта CRM.</p>
+    <p>Недельные итоги сделок и воронки с 29 октября по 9 декабря взяты из отчёта ЭКОБОКС. За 10–16 декабря количество предварительное по Excel. Суммы и дневная детализация по продуктам — по строкам Excel. Состав дневных записей может отличаться от недельного отчёта CRM.</p>
     <LeadComparison data={data} week={week} category={category} />
     <h3>По дням: {date(week)} — {date(shift(week,6))}</h3>
     <div className="lead-days" aria-live="polite">{Array.from({length:7},(_,i)=>shift(week,i)).map(day=>{

@@ -59,6 +59,15 @@
       "productionBalance": 9150283,
       "overviewWeek": "2026-12-03",
       "shipments": 988060
+    },
+    {
+      "start": "2026-12-11",
+      "end": "2026-12-17",
+      "reportedAt": "2026-12-17",
+      "amount": 4621112,
+      "productionBalance": 9616000,
+      "overviewWeek": "2026-12-10",
+      "shipments": 2796885.91
     }
   ]
 }
