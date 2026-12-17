@@ -1,4 +1,4 @@
-import { shift } from "./weekly.js";
+import { channelCounts, shift } from "./weekly.js";
 import crmWeeks from "./data/weekly-deals.json" with { type: "json" };
 
 const funnels = {
@@ -9,6 +9,25 @@ const funnels = {
 
 export function crmWeekCount(week, category) {
   return category === "all" ? week?.total : week?.directions[funnels[category]];
+}
+
+export function directionChannels(data, name, from, through, crm) {
+  const outgoing = crm?.outgoingByDirection?.[funnels[name]];
+  if (outgoing != null) {
+    return {incoming: crmWeekCount(crm, name) - outgoing, outgoing, includesUnknown: !!crm.unclassified};
+  }
+  if (crmWeekCount(crm, name) != null) return null;
+  return channelCounts(data, from, through, name);
+}
+
+function amountChannels(data, name, from, through, amount) {
+  if (amount == null || !data.coverage.outgoingFrom || from < data.coverage.outgoingFrom ||
+      through > data.coverage.outgoingThrough) return null;
+  const items = data.outgoingLeads.filter(row => row.date >= from && row.date <= through)
+    .flatMap(row => row.items.filter(item => item.name === name));
+  if (items.some(item => item.count > 0 && item.amount == null)) return null;
+  const outgoing = items.reduce((sum, item) => sum + (item.amount ?? 0), 0);
+  return {incoming: amount - outgoing, outgoing};
 }
 
 export function compareDirections(data, start, category = "all") {
@@ -32,7 +51,15 @@ export function compareDirections(data, start, category = "all") {
       const current = google ? crmWeekCount(crm, name) : total(name, start, end, key);
       const previous = google ? crmWeekCount(priorCrm, name) ?? null : total(name, previousStart, previousEnd, key);
       const delta = current == null || previous == null ? null : Math.round((current - previous) * 100) / 100;
-      return {key, current, previous, delta, source: google ? "Google" : "Excel",
+      const channels = (from, through, value, week) => {
+        if (value == null) return null;
+        return key === "amount"
+          ? amountChannels(data, name, from, through, value)
+          : directionChannels(data, name, from, through, google ? week : null);
+      };
+      const currentChannels = channels(start, end, current, crm);
+      const previousChannels = channels(previousStart, previousEnd, previous, priorCrm);
+      return {key, current, previous, delta, currentChannels, previousChannels, source: google ? "Google" : "Excel",
         percent: delta == null || previous === 0 ? null : delta / Math.abs(previous) * 100};
     });
     return {name, metrics};

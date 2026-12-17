@@ -13,3 +13,23 @@
 .trends g[role="button"] { cursor: pointer; }
 .trends g[role="button"]:focus-visible rect { stroke: #528bff; stroke-width: 2; }
 @media(max-width: 480px) { .lead-day, .lead-direction-card { padding: 10px; } .lead-day table { font-size: 11px; } }
+
+.direction-channels {
+  width: 100%;
+  margin: 5px 0;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.direction-channels th, .direction-channels td {
+  padding: 5px 3px;
+  text-align: right;
+  border-bottom: 1px solid #7089aa30;
+}
+.direction-channels th:first-child { text-align: left; }
+.direction-channels thead { color: var(--muted); }
+.direction-channels tbody th { font-weight: 400; }
+@media (max-width: 480px) {
+  .direction-channels { font-size: 11px; table-layout: fixed; }
+  .direction-channels td { white-space: normal; overflow-wrap: anywhere; }
+}

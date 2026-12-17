@@ -1,4 +1,4 @@
-import { crmWeekCount } from "./leadComparison.js";
+import { crmWeekCount, directionChannels } from "./leadComparison.js";
 import "./lead-explorer.css";
 import React, { useState } from "react";
 import { channelCounts, latestCompleteWeek, reportingWeekStart, shift } from "./weekly.js";
@@ -23,7 +23,7 @@ export default function LeadExplorer({ data }) {
   const current = end < week ? null : stats(week, end);
   const previous = current ? stats(shift(week, -7), shift(end, -7)) : null;
   const crm = end === shift(week, 6) ? crmWeeks[week] : null;
-  const channels = (category === "all" && crm) || channelCounts(data, week, end, category);
+  const channels = category === "all" && crm ? crm : directionChannels(data, category, week, end, crm);
   const format = v => metric === "count" ? integer(v) : money(v);
   const chart = starts.slice(-12).map(s => ({ id: s, label: `${date(s)} — ${date(shift(s, 6))}${shift(s,6) > data.coverage.leadsThrough ? " · неполные данные" : ""}`, short: s.slice(8)+"."+s.slice(5,7), value: s > data.coverage.leadsThrough ? null : stats(s, [shift(s,6),data.coverage.leadsThrough].sort()[0])[metric] }));
   return <section className="panel detail-panel">
@@ -36,7 +36,7 @@ export default function LeadExplorer({ data }) {
     <TrendChart selectedId={week} onSelect={setWeek} rows={chart} series={[{key:"value",label:metric === "count" ? "Новые заявки" : "Сумма заявок",color:"#528bff"}]} unit={metric === "count" ? "шт." : "₽"} label="Динамика заявок за 12 недель" />
     <label>Неделя для детализации <select value={week} onChange={e=>setWeek(e.target.value)}>{[...starts].reverse().map(s=><option key={s} value={s}>{date(s)} — {date(shift(s,6))}</option>)}</select></label>
     <div className="trends-readout"><div><span>Выбранная неделя</span><strong>{current ? format(current[metric]) : "Нет данных"}</strong><small>{current && `Записи по ${date(end)}`}</small></div><div><span>Предыдущая, за столько же дней</span><strong>{previous ? format(previous[metric]) : "Нет данных"}</strong></div><div><span>Изменение</span><strong>{current ? format(current[metric]-previous[metric]) : "—"}</strong><small>{previous?.[metric] > 0 ? `${Math.round((current[metric]/previous[metric]-1)*100)}%` : "Нет базы для процента"}</small></div></div>
-    <p>{channels ? `Входящие: ${channels.incoming} · Исходящие: ${channels.outgoing}` : "Разбивка по каналам за весь период отсутствует"}</p>
+    <p>{channels ? `Входящие${channels.includesUnknown ? " и без признака" : ""}: ${channels.incoming} · Исходящие: ${channels.outgoing}` : "Разбивка по каналам за весь период отсутствует"}</p>
     {channels?.unclassified > 0 && <p>Без разбивки по каналу · {channels.unclassified}</p>}
     {crm && crm.directions["Готовые изделия"] == null && category === "all" && <>
       <h3>Сделки по воронкам ЭкоБокс</h3>

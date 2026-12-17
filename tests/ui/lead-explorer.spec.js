@@ -20,6 +20,11 @@ test("week click synchronizes daily direction breakdown", async ({ page }) => {
   await expect(reg.locator("strong").first()).toHaveText("79");
   await expect(reg).toContainText("Предыдущая: 71");
   await expect(page.getByText("Входящие: 49 · Исходящие: 50", {exact:true})).toBeVisible();
+  const counts = reg.getByRole("table", {name:"Количество по каналам"});
+  await expect(counts.locator("td")).toHaveText(["42", "38", "37", "33"]);
+  await page.getByLabel("Неделя для детализации").selectOption("2026-12-10");
+  await expect(counts.locator("tbody tr").last().locator("td").first()).toHaveText("31");
+  await expect(reg.getByRole("table", {name:"Суммы по каналам"})).toContainText("330 246 ₽");
   await page.setViewportSize({ width: 320, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
